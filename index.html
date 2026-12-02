@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastime Auto Wash — Oroville's Home Team Car Wash | Free Vacuums, Unlimited Wash Club</title>
+<meta name="description" content="Pastime Auto Wash in Oroville, CA. Get unlimited washing for the cost of 1 wash. Base Hit to Mike's Ultimate Special — free vacuums with every wash.">
+
+<meta property="og:title" content="Pastime Auto Wash — Oroville's Home Team Car Wash">
+<meta property="og:description" content="Unlimited washing for the cost of 1 wash. Free vacuums with every wash. Family owned in Oroville, CA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pastimeautowash.com/">
+<link rel="canonical" href="https://pastimeautowash.com/">
+<meta name="theme-color" content="#061530">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoWash","name":"Pastime Auto Wash","url":"https://pastimeautowash.com/",
+ "telephone":"+1-530-533-1396","email":"pastimeaw@gmail.com",
+ "address":{"@type":"PostalAddress","streetAddress":"2610 Olive Hwy","addressLocality":"Oroville","addressRegion":"CA","postalCode":"95966","addressCountry":"US"}}
+</script>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PASTIME AUTO WASH — "STARS, STRIPES & SUDS" — LAUNCH BUILD
+     ───────────────────────────────────────────────────────────────
+     TO UPDATE THE SITE, EDIT settings.js — prices, the sale, hours,
+     the self-service status, the ticker and the text club all live
+     there. You should not need to touch this file.
+     The same switches, explained:
+       • backendLive  false = plain website. Store buttons open
+                      pastime.mywashaccount.com; the balance checker,
+                      cart, checkout and live Google reviews stay hidden.
+                      true  = server.js is running and serves /api.
+       • smsEnabled   false = text club shown as "Coming Soon".
+       • saleActive   true  = first-month sale line shown on the menu.
+     ═══════════════════════════════════════════════════════════════ -->
+
+<link rel="preload" as="image" href="assets/banner.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+#menu h2{font-size:clamp(2.3rem,6.2vw,3.8rem)}
+:root{
+  --blue:#0C2B6B;          /* deep field */
+  --blue-deep:#061530;     /* midnight */
+  --blue-bright:#1C56C4;   /* banner sky */
+  --red:#C8102E;           /* banner red */
+  --red-hi:#E03A46;
+  --red-dark:#8F0A20;
+  --foam:#FFFFFF;
+  --gold:#F5A31C;          /* logo gold */
+  --orange:#E87511;
+  --ink:#14276B;           /* navy card text */
+  --sky:#6FC3F0;
+  --hairline:rgba(245,163,28,.35);
+  --radius:14px;
+  --disp:'Anton',sans-serif;
+  --body:'Barlow',sans-serif;
+  --cond:'Barlow Condensed',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  color:var(--foam);
+  overflow-x:hidden;
+  line-height:1.6;
+  background:
+    repeating-conic-gradient(from -90deg at 50% -260px, rgba(255,255,255,.025) 0deg 5deg, rgba(255,255,255,0) 5deg 12deg),
+    radial-gradient(1500px 950px at 50% -240px, #164393, var(--blue) 45%, var(--blue-deep) 100%);
+  background-attachment:fixed;
+}
+::selection{background:var(--gold);color:var(--ink)}
+
+.goldtext{
+  background:linear-gradient(180deg,#FFC963 5%, var(--gold) 50%, var(--orange) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+/* metallic — sampled from the banner's AUTO WASH logotype: warm gold with a sheen band */
+.metal{
+  background:linear-gradient(100deg,
+    #8A5406 0%, #E09014 16%, #FFEFC0 34%,
+    #F5A31C 48%, #B36105 64%, #FBD37A 82%, #9A5D08 100%);
+  background-size:170% 100%;background-position:20% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 4px rgba(70,35,0,.28));
+}
+@keyframes sheen{from{background-position:0% 0}to{background-position:100% 0}}
+.mcard:hover .metal,.badge-un:hover .metal{animation:sheen 1.6s ease}
+@media (prefers-reduced-motion:reduce){.metal{animation:none!important}}
+
+/* ── floating banner bubbles ─────────────────────────────────── */
+.topBubbles{position:absolute;inset:0;pointer-events:none;z-index:3}
+.topBubbles span{
+  position:absolute;border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255,255,255,.9), rgba(255,255,255,.15) 34%, rgba(160,215,250,.08) 60%, rgba(120,190,240,.16) 100%);
+  border:1px solid rgba(230,246,255,.5);
+  box-shadow:inset -3px -4px 8px rgba(90,160,220,.25), 0 2px 8px rgba(3,10,40,.18);
+  animation:bobX var(--tx) ease-in-out infinite alternate, bobY var(--ty) ease-in-out infinite alternate;
+  animation-delay:var(--d1),var(--d2);
+}
+@keyframes bobX{from{margin-left:0}to{margin-left:var(--dx)}}
+@keyframes bobY{from{margin-top:0;scale:1}to{margin-top:var(--dy);scale:1.06}}
+@media (prefers-reduced-motion:reduce){.topBubbles span{animation:none}}
+
+/* ── ambient bubbles ─────────────────────────────────────────── */
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubbles span{
+  position:absolute;bottom:-80px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.75), rgba(180,225,255,.22) 45%, rgba(180,225,255,.06) 70%);
+  border:1px solid rgba(220,240,255,.35);
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) scale(.7);opacity:0}
+  8%{opacity:.95}
+  100%{transform:translateY(-115vh) translateX(var(--drift,40px)) scale(1.05);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .bubbles span,.marquee-track,.pop{animation:none!important}
+}
+
+main,header.top,footer{position:relative;z-index:1}
+
+/* ── top nav ─────────────────────────────────────────────────── */
+header.top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px clamp(16px,4vw,48px);
+  position:sticky;top:0;z-index:50;
+  background:rgba(6,21,48,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--hairline);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--foam)}
+.brand .word{font-family:var(--disp);font-size:1.15rem;letter-spacing:1.5px;text-shadow:0 2px 0 rgba(0,0,0,.35);white-space:nowrap}
+nav.links{display:flex;gap:26px;font-family:var(--cond);font-weight:700;font-size:1rem;letter-spacing:1.5px;text-transform:uppercase}
+nav.links a{color:var(--foam);text-decoration:none;opacity:.9;transition:.2s}
+nav.links a:hover,nav.links a:focus-visible{opacity:1;color:var(--gold)}
+.cta{
+  font-family:var(--cond);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  background:linear-gradient(180deg,var(--red-hi),var(--red));
+  color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:11px;
+  padding:13px 26px;font-size:.98rem;cursor:pointer;text-decoration:none;display:inline-block;
+  box-shadow:0 10px 24px rgba(200,16,46,.32), inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .15s, box-shadow .15s, filter .15s;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(200,16,46,.42), inset 0 1px 0 rgba(255,255,255,.3);filter:brightness(1.06)}
+.cta:active{transform:translateY(0);box-shadow:0 5px 14px rgba(200,16,46,.35);filter:brightness(.97)}
+.cta.gold{
+  background:linear-gradient(180deg,#FFC257,var(--gold) 55%,var(--orange));
+  color:#3A2200;border-color:rgba(255,255,255,.35);
+  box-shadow:0 10px 24px rgba(232,117,17,.3), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.cta.gold:hover{box-shadow:0 14px 30px rgba(232,117,17,.4), inset 0 1px 0 rgba(255,255,255,.5)}
+.cta.navy{
+  background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.35);
+  box-shadow:none;
+}
+.cta.navy:hover{background:rgba(255,255,255,.12);box-shadow:none}
+@media (max-width:820px){nav.links{display:none}}
+
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ── masthead banner (transparent — foam wave floats on the blue) ── */
+.masthead{line-height:0;overflow:hidden;position:relative;z-index:2}
+.masthead img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(3,10,40,.45))}
+
+/* ── hero ────────────────────────────────────────────────────── */
+.hero{
+  padding:clamp(10px,3vw,28px) clamp(16px,4vw,48px) 0;
+  margin-top:clamp(-56px,-3.5vw,-18px);
+  text-align:center;
+  position:relative;
+}
+.hero>*{position:relative;z-index:1}
+.heroPhoto{
+  position:absolute;left:-40px;right:-40px;
+  top:clamp(6px,2vw,30px);bottom:-30px;z-index:0!important;
+  background:url("assets/hero-frame.webp") center 32%/cover no-repeat;  /* fallback frame */
+  opacity:.45;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 72%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 72%,transparent 100%);
+}
+.heroPhoto video{
+  width:100%;height:100%;object-fit:cover;object-position:center 40%;
+  filter:saturate(.85) hue-rotate(-4deg) brightness(.9);
+}
+@media (prefers-reduced-motion:reduce){.heroPhoto video{display:none}}
+.hero .eyebrow{
+  font-family:var(--cond);font-weight:700;letter-spacing:4px;font-size:.95rem;
+  color:#CFE0FF;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.4);
+}
+.hero h1{
+  font-family:var(--disp);font-weight:400;
+  font-size:clamp(2.2rem,6.6vw,4.6rem);
+  line-height:1.05;margin:12px auto 16px;max-width:18ch;
+  letter-spacing:1px;text-transform:uppercase;
+  text-shadow:0 2px 14px rgba(0,0,0,.45);
+}
+.hero p.lede{max-width:54ch;margin:0 auto 26px;font-size:clamp(1rem,2.4vw,1.2rem);color:#E9F0FF;text-shadow:0 1px 10px rgba(3,9,28,.7)}
+.hero .heroCtas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.pop{display:inline-block;animation:popIn .7s .2s both}
+@keyframes popIn{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+
+/* ── the scoreboard (signature) ──────────────────────────────── */
+.scoreboard{
+  max-width:880px;margin:0 auto;
+  background:linear-gradient(rgba(15,34,88,.82),rgba(8,22,64,.9));
+  backdrop-filter:blur(6px);
+  border:1px solid var(--hairline);
+  border-radius:18px;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 30px 70px rgba(0,0,0,.5);
+  overflow:hidden;position:relative;
+}
+.scoreboard::before,.scoreboard::after{
+  content:'';position:absolute;top:10px;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #ffe1a3, #9c7526);z-index:3;opacity:.8;
+}
+.scoreboard::before{left:12px}
+.scoreboard::after{right:12px}
+.sb-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0));
+  border-bottom:1px solid var(--hairline);
+  font-family:var(--cond);font-weight:700;letter-spacing:2px;text-transform:uppercase;
+}
+.sb-head .title{font-family:var(--disp);letter-spacing:2px;font-size:clamp(1rem,3vw,1.5rem)}
+.sb-head .tag{font-size:.8rem;color:var(--sky)}
+.sb-scores{
+  display:flex;justify-content:center;gap:clamp(18px,6vw,60px);
+  padding:10px 16px 6px;font-family:var(--cond);
+}
+.sb-scores .cell{text-align:center}
+.sb-scores .lbl{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:#9db4ec}
+.sb-scores .num{
+  font-family:var(--disp);font-size:clamp(1.6rem,5vw,2.6rem);
+  color:var(--gold);text-shadow:0 0 18px rgba(245,163,28,.4);min-width:2ch;
+}
+.sb-scores .num.you{color:var(--sky);text-shadow:0 0 18px rgba(111,195,240,.45)}
+#gameWrap{position:relative;background:#050f33}
+canvas#pong{display:block;width:100%;height:auto;touch-action:none;cursor:none}
+.overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;text-align:center;padding:20px;
+  background:rgba(5,15,51,.88);backdrop-filter:blur(3px);
+}
+.overlay.hidden{display:none}
+.overlay h3{font-family:var(--disp);font-weight:400;letter-spacing:1px;font-size:clamp(1.3rem,4.5vw,2.2rem);color:var(--foam);text-shadow:0 3px 0 #000;text-transform:uppercase}
+.overlay p{max-width:44ch;color:#d7e3ff;font-size:.98rem}
+.hs-list{list-style:none;font-family:var(--cond);font-weight:600;letter-spacing:2px;font-size:1.05rem;color:var(--sky)}
+.hs-list li{display:flex;gap:18px;justify-content:space-between;min-width:220px}
+.hs-list li b{color:var(--gold)}
+.overlay .mini{font-family:var(--cond);letter-spacing:2px;font-size:.8rem;text-transform:uppercase;color:#8ea4dd}
+.phoneRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.phoneRow input{
+  font-family:var(--cond);font-size:1.1rem;letter-spacing:1px;
+  padding:12px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(6,21,48,.8);color:var(--foam);width:min(240px,70vw);
+}
+.phoneRow input:focus{border-color:var(--gold);outline:none}
+.initialsRow input{width:110px;text-align:center;text-transform:uppercase}
+
+/* ── drip divider (echoes the banner's paint drips) ──────────── */
+.drips{display:block;width:100%;height:70px;margin-top:46px}
+
+/* ── generic sections ────────────────────────────────────────── */
+section{padding:clamp(48px,8vw,90px) clamp(16px,4vw,48px);position:relative}
+.kicker{font-family:var(--cond);font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#CFE0FF;font-size:.9rem;text-align:center}
+h2{font-family:var(--disp);font-weight:400;letter-spacing:1px;text-transform:uppercase;font-size:clamp(1.8rem,4.8vw,3rem);text-align:center;margin:10px 0 12px;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.sub{max-width:58ch;margin:0 auto 40px;text-align:center;color:#E4EDFF}
+
+/* ── ticker marquee ──────────────────────────────────────────── */
+.marquee{overflow:hidden;background:linear-gradient(180deg,#A50E22,#8F0A20);border-block:1px solid var(--hairline);padding:11px 0}
+.marquee-track{
+  display:flex;gap:56px;white-space:nowrap;width:max-content;
+  font-family:var(--cond);font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#FFE9EC;font-size:.92rem;
+  animation:tick 26s linear infinite;
+}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ── SMS section ─────────────────────────────────────────────── */
+.smsCard{
+  max-width:680px;margin:0 auto;background:#FDFDFB;color:var(--ink);
+  border-radius:var(--radius);padding:clamp(24px,5vw,44px);
+  box-shadow:0 24px 60px rgba(2,8,30,.5);
+  border-top:4px solid var(--red);
+}
+.smsCard h3{font-family:var(--disp);font-weight:400;letter-spacing:.5px;text-transform:uppercase;font-size:clamp(1.2rem,3.4vw,1.7rem);margin-bottom:6px;color:var(--ink)}
+.smsCard .free{color:var(--red)}
+.smsForm{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.smsForm .row{display:flex;gap:12px;flex-wrap:wrap}
+.smsForm input[type=text],.smsForm input[type=tel]{
+  flex:1;min-width:200px;font-family:var(--body);font-size:1.05rem;
+  padding:14px 16px;border-radius:12px;border:2px solid #b9c4e6;background:#fff;
+}
+.smsForm label.consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:#4d5a8a;line-height:1.45}
+.smsForm input[type=checkbox]{margin-top:3px;width:18px;height:18px;accent-color:var(--red)}
+.smsMsg{font-family:var(--cond);font-weight:600;letter-spacing:1px;min-height:1.4em}
+.smsMsg.ok{color:#157a3a}.smsMsg.err{color:var(--red)}
+
+/* ── WASH MENU (from the poster) ─────────────────────────────── */
+#menu .badges{
+  display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:38px;
+}
+.badge-un{
+  background:linear-gradient(180deg,#D8203A,var(--red) 60%,#A50E22);
+  border:1px solid rgba(255,255,255,.3);border-radius:14px;
+  box-shadow:0 16px 36px rgba(143,10,32,.4), inset 0 1px 0 rgba(255,255,255,.25);
+  padding:18px 28px;text-align:center;max-width:360px;
+}
+.badge-un .l1{font-family:var(--disp);letter-spacing:1.5px;font-size:1.7rem;color:#fff;text-transform:uppercase;line-height:1.1}
+.badge-un .l2{font-family:var(--disp);letter-spacing:1px;font-size:1.45rem;text-transform:uppercase;line-height:1.25}
+.badge-sms{
+  display:flex;align-items:center;gap:14px;text-decoration:none;
+  background:linear-gradient(180deg,#1C4FB2,#123A8C);
+  border:1px solid rgba(255,255,255,.3);border-radius:14px;
+  box-shadow:0 16px 36px rgba(6,21,48,.5), inset 0 1px 0 rgba(255,255,255,.2);
+  padding:18px 26px;max-width:360px;transition:transform .15s, box-shadow .15s;
+}
+.badge-sms:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(6,21,48,.6), inset 0 1px 0 rgba(255,255,255,.25)}
+.badge-sms .ph{display:flex}
+.badge-sms .ph svg{width:34px;height:34px;stroke:var(--gold)}
+.badge-sms .t{font-family:var(--cond);font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;line-height:1.3;font-size:1.15rem;text-align:left}
+.badge-sms .t b{color:var(--gold)}
+
+.menu{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.mcard{
+  background:#FDFDFB;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(20,39,107,.12);
+  box-shadow:0 18px 44px rgba(2,8,30,.42);
+  display:grid;grid-template-columns:40px 1fr auto;
+  color:var(--ink);
+}
+/* flag spine: navy star field over red/white stripes */
+.mcard .flag{
+  background:
+    linear-gradient(#14276B,#14276B) top/100% 42% no-repeat,
+    repeating-linear-gradient(180deg,#C8102E 0 12px,#F5F2EA 12px 24px);
+  position:relative;opacity:.92;
+}
+.mcard .flag::before{
+  content:'★ ★ ★';position:absolute;top:4%;left:50%;transform:translateX(-50%);
+  writing-mode:vertical-rl;letter-spacing:6px;color:#fff;font-size:.55rem;opacity:.9;
+}
+.mcard .body{padding:28px clamp(18px,3.2vw,36px)}
+.mcard h3{
+  font-family:var(--disp);font-weight:400;letter-spacing:1.5px;text-transform:uppercase;
+  font-size:clamp(2.1rem,5.8vw,3.3rem);line-height:1.06;
+  padding-bottom:12px;margin-bottom:16px;position:relative;
+}
+.mcard h3::after{content:'';position:absolute;left:0;bottom:0;width:min(340px,72%);height:3px;background:linear-gradient(90deg,var(--red),rgba(200,16,46,.15));border-radius:2px}
+.mcard ul{
+  list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px 28px;font-family:var(--cond);font-weight:600;font-size:clamp(1.3rem,3.2vw,1.6rem);letter-spacing:.5px;line-height:1.35;color:#1D3070;
+}
+.mcard ul li::before{content:'— ';color:var(--red);font-weight:700}
+.mcard .side{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:20px clamp(14px,2.5vw,26px);
+}
+.pricePuck{
+  width:182px;height:182px;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%, #1E3A8F 8%, var(--ink) 70%);
+  border:2px solid var(--red);box-shadow:0 0 0 5px #FDFDFB, 0 0 0 6px rgba(20,39,107,.15), 0 12px 26px rgba(2,8,30,.3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;line-height:1.08;
+}
+.pricePuck .big{font-family:var(--disp);font-size:3.4rem}
+.pricePuck .big sup{font-size:1.5rem;vertical-align:super}
+.pricePuck .sw{font-family:var(--cond);font-weight:700;font-size:.92rem;letter-spacing:2px;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:5px;margin-bottom:5px}
+.pricePuck .mo{font-family:var(--cond);font-weight:600;font-size:1rem;letter-spacing:.5px;color:#FFC963}
+.pricePuck .mo b{font-family:var(--disp);font-size:1.5rem;letter-spacing:.5px}
+.mcard .side .cta{padding:10px 18px;font-size:.9rem}
+@media (max-width:640px){
+  .mcard{grid-template-columns:34px 1fr}
+  .mcard .side{grid-column:1/-1;flex-direction:row;justify-content:center;flex-wrap:wrap;padding-top:0}
+}
+.finePlan{max-width:760px;margin:28px auto 0;text-align:center;font-size:1.05rem;color:#CFE0FF}
+
+/* ── store (Sonny's) ─────────────────────────────────────────── */
+.storeGrid{display:grid;gap:22px;max-width:1000px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.storeCard{
+  background:#fff;color:var(--ink);border-radius:var(--radius);
+  padding:28px 24px;display:flex;flex-direction:column;gap:12px;
+  border-bottom:10px solid var(--blue-bright);box-shadow:0 14px 34px rgba(3,12,45,.45);
+}
+.storeCard:nth-child(2){border-bottom-color:var(--red)}
+.storeCard:nth-child(3){border-bottom-color:var(--gold)}
+.storeCard .ico{font-size:2rem}
+.storeCard h3{font-family:var(--disp);font-weight:400;letter-spacing:.5px;text-transform:uppercase;font-size:1.2rem;color:var(--ink)}
+.storeCard p{font-size:.95rem;color:#40518c;flex:1}
+
+/* ── locations ───────────────────────────────────────────────── */
+.locGrid{display:grid;gap:22px;max-width:900px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.loc{
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);
+  padding:30px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(4px);
+}
+.loc h3{font-family:var(--disp);font-weight:400;letter-spacing:1px;text-transform:uppercase;font-size:1.15rem;color:var(--gold)}
+.loc .addr{font-size:1.02rem}
+.loc .hrs{font-family:var(--cond);letter-spacing:1px;color:#B9C9F2;font-size:.95rem}
+.loc a{color:#8fd4ff;text-decoration-color:rgba(143,212,255,.4)}
+
+/* ── balance checker bar ─────────────────────────────────────── */
+.balbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;
+  padding:14px clamp(16px,4vw,48px);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border-bottom:1px solid rgba(255,255,255,.12);position:relative;z-index:2;
+}
+.balbar .balLbl{display:flex;align-items:center;gap:8px;font-family:var(--cond);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.95rem;color:var(--gold)}
+.balbar .balLbl svg{width:20px;height:20px;stroke:var(--gold)}
+.balbar input{
+  font-family:var(--cond);font-size:1.05rem;letter-spacing:1px;
+  padding:12px 18px;border-radius:11px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(6,21,48,.7);color:#fff;width:min(320px,60vw);transition:border-color .15s;
+}
+.balbar input:focus{border-color:var(--gold);outline:none}
+.balbar input::placeholder{color:#7f95cf}
+.balbar .cta{padding:12px 22px;font-size:.92rem}
+.balMsg{font-family:var(--cond);font-weight:600;letter-spacing:1px;font-size:.95rem;color:#CFE0FF;width:100%;text-align:center;min-height:0}
+.balMsg.ok{color:#7CFFA7}.balMsg.err{color:#FF9B94}
+
+/* ── live store ──────────────────────────────────────────────── */
+.storeTabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.storeTabs button{
+  font-family:var(--cond);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  background:rgba(255,255,255,.05);color:#D8E2F7;border:1px solid rgba(255,255,255,.22);
+  border-radius:11px;padding:11px 22px;font-size:.92rem;cursor:pointer;transition:.15s;
+}
+.storeTabs button:hover{border-color:var(--gold);color:#fff}
+.storeTabs button.on{background:linear-gradient(180deg,var(--red-hi),var(--red));border-color:rgba(255,255,255,.3);color:#fff;box-shadow:0 8px 20px rgba(200,16,46,.3)}
+.prodGrid{display:grid;gap:20px;max-width:1080px;margin:0 auto;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.prod{
+  background:#FDFDFB;color:var(--ink);border-radius:14px;padding:24px 22px;
+  display:flex;flex-direction:column;gap:8px;border:1px solid rgba(20,39,107,.12);border-top:3px solid var(--blue-bright);
+  box-shadow:0 14px 34px rgba(2,8,30,.38);transition:transform .18s, box-shadow .18s;
+}
+.prod:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(2,8,30,.46)}
+.prod h4{font-family:var(--disp);font-weight:400;letter-spacing:.5px;text-transform:uppercase;font-size:1.05rem;line-height:1.2}
+.prod .pprice{font-family:var(--disp);font-size:1.7rem;color:var(--red)}
+.prod .pmeta{font-family:var(--cond);font-weight:600;font-size:.95rem;color:#40518c;flex:1;letter-spacing:.4px}
+.prod .cta{padding:10px 16px;font-size:.9rem;text-align:center}
+.storeStatus{text-align:center;font-family:var(--cond);letter-spacing:1px;color:#CFE0FF;margin-top:18px;min-height:1.4em}
+
+/* ── cart ────────────────────────────────────────────────────── */
+#cartFab{
+  position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,var(--red-hi),var(--red));color:#fff;
+  border:1px solid rgba(255,255,255,.3);border-radius:14px;
+  font-family:var(--cond);font-weight:700;font-size:1.05rem;letter-spacing:1px;text-transform:uppercase;
+  padding:14px 20px;cursor:pointer;box-shadow:0 16px 36px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .15s;
+}
+#cartFab:hover{transform:translateY(-2px)}
+#cartFab svg{width:20px;height:20px;stroke:#fff}
+#cartFab b{background:#fff;color:var(--red);border-radius:999px;padding:2px 9px;margin-left:6px}
+#cartDrawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(400px,94vw);z-index:90;
+  background:#fff;color:var(--ink);box-shadow:-18px 0 50px rgba(0,0,0,.5);
+  transform:translateX(105%);transition:transform .25s ease;
+  display:flex;flex-direction:column;
+}
+#cartDrawer.open{transform:none}
+#cartDrawer .cd-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:var(--ink);color:#fff}
+#cartDrawer .cd-head h3{font-family:var(--disp);font-weight:400;letter-spacing:1px;text-transform:uppercase}
+#cartDrawer .cd-head button{background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
+.cd-items{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.cd-item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed #c6cfec;padding-bottom:10px}
+.cd-item .n{font-weight:600;font-size:.95rem}
+.cd-item .p{font-family:var(--cond);font-weight:700;color:var(--red)}
+.cd-item button{background:none;border:none;color:#9aa6cf;font-size:1.15rem;cursor:pointer}
+.cd-foot{padding:16px 20px;border-top:3px solid var(--ink);display:flex;flex-direction:column;gap:12px}
+.cd-total{display:flex;justify-content:space-between;font-family:var(--cond);font-weight:700;font-size:1.2rem;letter-spacing:1px}
+.cd-empty{text-align:center;color:#7d89b5;padding:30px 0}
+
+/* ── checkout modal ──────────────────────────────────────────── */
+#ckModal{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(4,12,40,.75);backdrop-filter:blur(4px);padding:16px;
+}
+#ckModal.open{display:flex}
+.ck-card{
+  background:#fff;color:var(--ink);border-radius:18px;max-width:560px;width:100%;
+  max-height:92vh;overflow:auto;padding:26px clamp(18px,4vw,32px);
+  border-top:10px solid var(--red);box-shadow:0 30px 70px rgba(0,0,0,.6);
+}
+.ck-card h3{font-family:var(--disp);font-weight:400;letter-spacing:1px;text-transform:uppercase;font-size:1.4rem;margin-bottom:4px}
+.ck-card .muted{color:#5a679a;font-size:.9rem;margin-bottom:14px}
+.ck-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ck-grid .full{grid-column:1/-1}
+.ck-card label{display:flex;flex-direction:column;gap:4px;font-family:var(--cond);font-weight:600;letter-spacing:1px;font-size:.8rem;text-transform:uppercase;color:#40518c}
+.ck-card input,.ck-card select{
+  font-family:var(--body);font-size:1rem;padding:11px 12px;
+  border-radius:10px;border:2px solid #b9c4e6;background:#fff;width:100%;
+}
+.ck-totals{background:#EEF2FF;border-radius:12px;padding:12px 16px;margin:14px 0;font-family:var(--cond);font-weight:600;letter-spacing:.5px}
+.ck-totals div{display:flex;justify-content:space-between;padding:2px 0}
+.ck-totals .tt{font-size:1.15rem;font-weight:700;border-top:2px solid var(--ink);margin-top:6px;padding-top:6px}
+.ck-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.ckMsg{font-family:var(--cond);font-weight:600;letter-spacing:1px;min-height:1.3em;margin-top:8px}
+.ckMsg.err{color:var(--red)}.ckMsg.ok{color:#157a3a}
+.ck-receipt{text-align:center}
+.ck-receipt .barcode{
+  font-family:'Courier New',monospace;font-weight:700;font-size:1.15rem;letter-spacing:2px;
+  background:#EEF2FF;border:2px dashed var(--ink);border-radius:10px;padding:14px;margin:14px 0;word-break:break-all;
+}
+
+/* ── reviews + photo carousel ────────────────────────────────── */
+.revHead{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.revScore{font-family:var(--disp);font-size:2.4rem;color:var(--gold)}
+.revStars{color:var(--gold);font-size:1.3rem;letter-spacing:3px}
+.revCount{font-family:var(--cond);letter-spacing:1px;color:#B9C9F2;text-transform:uppercase;font-size:.9rem}
+.carousel{position:relative;max-width:960px;margin:0 auto 30px}
+.carTrack{
+  display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;border-radius:14px;
+}
+.carTrack::-webkit-scrollbar{display:none}
+.carTrack img{
+  flex:0 0 min(78%,540px);height:clamp(200px,36vw,330px);object-fit:cover;
+  border-radius:14px;scroll-snap-align:center;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 16px 40px rgba(2,8,30,.45);
+}
+.carBtn{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(6,21,48,.72);backdrop-filter:blur(4px);color:#fff;font-size:1.2rem;
+  cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;
+}
+.carBtn:hover{background:rgba(200,16,46,.85)}
+.carBtn.prev{left:10px}.carBtn.next{right:10px}
+.revGrid{display:grid;gap:18px;max-width:1080px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.rev{
+  background:#FDFDFB;color:var(--ink);border-radius:14px;padding:22px;
+  border:1px solid rgba(20,39,107,.12);box-shadow:0 14px 34px rgba(2,8,30,.38);
+  display:flex;flex-direction:column;gap:8px;
+}
+.rev .stars{color:var(--gold);letter-spacing:2px;font-size:1rem}
+.rev p{font-size:.95rem;color:#2A3B75;flex:1;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rev .who{font-family:var(--cond);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:.85rem;color:#5A679C}
+.revFoot{text-align:center;margin-top:24px;font-family:var(--cond);letter-spacing:1px;color:#8FA3D4;font-size:.9rem}
+.revFoot a{color:#8fd4ff}
+
+/* ── closed location ─────────────────────────────────────────── */
+.loc.closed h3,.loc.closed .addr{text-decoration:line-through;text-decoration-color:rgba(200,16,46,.85);text-decoration-thickness:2.5px}
+.loc.closed{opacity:.85}
+.closedBadge{
+  display:inline-block;align-self:flex-start;margin-top:4px;
+  font-family:var(--cond);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:.8rem;
+  color:#FFD9DE;background:linear-gradient(180deg,#D8203A,var(--red));
+  border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;
+}
+
+/* ── menu backdrop (tunnel brushes glowing behind the cards) ─── */
+#menu{position:relative}
+#menu>*{position:relative;z-index:1}
+.menuPhoto{
+  position:absolute;inset:0;z-index:0!important;pointer-events:none;
+  background:url("assets/menu-backdrop.webp") center 42%/cover no-repeat;
+  opacity:.17;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);
+}
+
+/* ── family story ────────────────────────────────────────────── */
+#story .storyWrap{
+  display:grid;grid-template-columns:minmax(280px,460px) 1fr;gap:clamp(24px,4vw,52px);
+  max-width:1040px;margin:0 auto;align-items:center;
+}
+@media (max-width:820px){#story .storyWrap{grid-template-columns:1fr}}
+#story figure{position:relative;margin:0}
+#story img{
+  width:100%;display:block;border-radius:16px;
+  border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(2,8,30,.5);
+}
+#story figcaption{
+  position:absolute;left:14px;bottom:14px;
+  font-family:var(--cond);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:.78rem;
+  background:rgba(6,21,48,.78);backdrop-filter:blur(4px);color:var(--gold);
+  border:1px solid var(--hairline);border-radius:999px;padding:6px 14px;
+}
+#story h2,#story .kicker{text-align:left}
+#story .storyBody{font-size:clamp(1.02rem,2.2vw,1.15rem);color:#DDE6FA;max-width:56ch;margin:0 0 20px}
+#story .storyBody b{color:#fff}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chip{
+  font-family:var(--cond);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:.8rem;
+  color:#FFE2A8;background:rgba(245,163,28,.1);border:1px solid var(--hairline);
+  border-radius:999px;padding:8px 16px;
+}
+
+
+/* ═══ $30K POLISH PASS ═══════════════════════════════════════ */
+html{scroll-padding-top:90px}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--blue-deep)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2B4A9E,#16306E);border-radius:6px;border:2px solid var(--blue-deep)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold),var(--orange))}
+
+/* cinematic texture: whisper of film grain + gentle vignette */
+.grain{position:fixed;inset:-100px;pointer-events:none;z-index:120;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.4s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-36px,26px)}50%{transform:translate(28px,-42px)}75%{transform:translate(-24px,-18px)}100%{transform:translate(0,0)}}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:119;
+  background:radial-gradient(130% 105% at 50% 45%, transparent 62%, rgba(2,6,18,.38) 100%)}
+
+/* scroll progress */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:130;
+  background:linear-gradient(90deg,var(--red),var(--gold));box-shadow:0 0 14px rgba(245,163,28,.55)}
+
+/* nav condenses on scroll */
+header.top{transition:padding .3s ease, box-shadow .3s ease, background .3s ease}
+header.top.scrolled{padding-top:7px;padding-bottom:7px;background:rgba(4,13,32,.94);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+
+/* scroll reveals */
+.rv{opacity:0;transform:translateY(38px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);transition-delay:var(--rd,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* button sheen sweep */
+.cta{position:relative;overflow:hidden}
+.cta::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;pointer-events:none}
+.cta:hover::after{left:125%}
+
+/* card lift + ambient glow on hover */
+.mcard,.prod,.rev,.storeCard,.loc,.smsCard{transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.mcard:hover{transform:translateY(-5px);box-shadow:0 28px 64px rgba(2,8,30,.55), 0 0 0 1px rgba(245,163,28,.35), 0 0 44px rgba(245,163,28,.12)}
+.prod:hover{box-shadow:0 24px 54px rgba(2,8,30,.52), 0 0 0 1px rgba(245,163,28,.3), 0 0 36px rgba(245,163,28,.1)}
+.rev:hover,.loc:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(2,8,30,.5), 0 0 0 1px rgba(245,163,28,.28)}
+
+/* scoreboard: living gold ambience */
+@keyframes sbGlow{0%,100%{box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 70px rgba(0,0,0,.5),0 0 40px rgba(245,163,28,.08)}50%{box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 70px rgba(0,0,0,.5),0 0 64px rgba(245,163,28,.2)}}
+.scoreboard{animation:sbGlow 5s ease-in-out infinite}
+
+/* section ambience: alternating soft light sources */
+#menu::before,#reviews::before,#arcade::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(700px 380px at 12% 8%, rgba(245,163,28,.06), transparent 65%),
+             radial-gradient(700px 380px at 88% 92%, rgba(200,16,46,.06), transparent 65%)}
+#store{position:relative}
+#store::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(760px 400px at 85% 10%, rgba(28,86,196,.16), transparent 65%)}
+#reviews{position:relative}#reviews>*{position:relative;z-index:1}
+#arcade>*{position:relative;z-index:1}
+#arcade{position:relative}
+
+/* hero headline entrance */
+.hero h1{animation:heroIn 1.1s .15s cubic-bezier(.2,.6,.2,1) both}
+.hero .eyebrow{animation:heroIn .9s both}
+.hero .lede{animation:heroIn 1.1s .35s both}
+.hero .heroCtas{animation:heroIn 1.1s .55s both}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.heroPhoto video{filter:saturate(.85) hue-rotate(-4deg) brightness(.88) contrast(1.06)}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .grain,.scoreboard{animation:none!important}
+  .hero h1,.hero .eyebrow,.hero .lede,.hero .heroCtas{animation:none}
+  .cta::after{display:none}
+}
+
+/* ── footer ──────────────────────────────────────────────────── */
+footer{
+  border-top:1px solid var(--hairline);background:rgba(3,10,28,.7);
+  padding:36px clamp(16px,4vw,48px);text-align:center;
+  font-family:var(--cond);letter-spacing:1px;color:#8FA3D4;font-size:.9rem;
+}
+footer .stars{color:var(--gold);letter-spacing:6px;margin-bottom:8px}
+footer .flinks{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:0 0 14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;font-size:.88rem}
+footer .flinks a{color:#CFE0FF;text-decoration:none;border-bottom:1px solid rgba(207,224,255,.25);padding-bottom:2px}
+footer .flinks a:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ── launch build additions ──────────────────────────────────── */
+html{overflow-x:clip}
+body.static-reviews .revHead,body.static-reviews #revGrid{display:none!important}
+body.static .balbar,body.static #cartFab,body.static #cartDrawer,body.static #ckModal,
+body.static #storeTabs,body.static .revHead,body.static #revGrid,body.static .needsBackend{display:none!important}
+body:not(.sms-on) .smsOnly{display:none!important}
+body:not(.sale-on) .saleLine,body:not(.sale-on) .saleOnly{display:none}
+.saleLine{
+  font-family:var(--cond);font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+  font-size:1.02rem;color:var(--ink);text-align:center;line-height:1.25;margin:2px 0 0;
+}
+.saleLine span{
+  display:inline-block;background:linear-gradient(180deg,var(--red-hi),var(--red));color:#fff;
+  border-radius:6px;padding:2px 9px;margin-right:7px;font-size:.82rem;letter-spacing:1.5px;
+  transform:rotate(-3deg);box-shadow:0 4px 10px rgba(200,16,46,.3);
+}
+.saleLine b{font-family:var(--disp);font-weight:400;font-size:1.35rem;color:var(--red);letter-spacing:.5px}
+.saleLine small{display:block;font-size:.82rem;font-weight:600;letter-spacing:.5px;color:#40518c;text-transform:none}
+.prod a.cta{display:block}
+/* text club, locked */
+.smsCard{position:relative}
+.smsCard.locked .smsForm{opacity:.5;filter:grayscale(.75)}
+.smsCard.locked .smsForm input,.smsCard.locked .smsForm button{pointer-events:none;cursor:not-allowed}
+.soonBadge{
+  display:none;position:absolute;top:-15px;right:20px;
+  background:linear-gradient(180deg,#FFC257,var(--gold) 55%,var(--orange));color:#3A2200;
+  font-family:var(--cond);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.8rem;
+  padding:6px 14px;border-radius:999px;box-shadow:0 8px 18px rgba(2,8,30,.35);
+}
+.smsCard.locked .soonBadge{display:block}
+.lockedNote{display:none;margin-top:16px;font-family:var(--cond);font-weight:600;font-size:1rem;letter-spacing:.4px;color:var(--ink)}
+.smsCard.locked .lockedNote{display:block}
+.lockedNote a{color:var(--red)}
+/* header on phones */
+.hdrCtas{display:flex;gap:10px;align-items:center}
+.navBtn{
+  display:none;width:44px;height:44px;border-radius:11px;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.35);
+  align-items:center;justify-content:center;padding:0;
+}
+.navBtn svg{width:22px;height:22px;stroke:#fff}
+@media (max-width:820px){
+  header.top{flex-wrap:wrap;gap:8px 10px;padding:10px 16px}
+  .hdrCtas .cta{padding:10px 14px;font-size:.84rem;letter-spacing:1px}
+  .hdrCtas .cta.gold{display:none}
+  .navBtn{display:inline-flex}
+  nav.links{order:9;width:100%;flex-direction:column;gap:0}
+  nav.links.open{display:flex}
+  nav.links a{padding:13px 4px;border-top:1px solid rgba(255,255,255,.14);opacity:1}
+}
+@media (max-width:380px){.brand .word{font-size:1rem;letter-spacing:1px}}
+/* game overlays fit the short phone canvas */
+@media (max-width:640px){
+  .overlay{gap:7px;padding:10px 12px;justify-content:flex-start;overflow-y:auto}
+  .overlay h3{font-size:1.15rem}
+  .overlay p{font-size:.84rem;line-height:1.35}
+  .overlay .cta{padding:8px 18px;font-size:.85rem;flex-shrink:0}
+  .overlay .mini{font-size:.68rem}
+  .hs-list{font-size:.9rem}
+  .sb-head .tag{display:none}
+  .sb-head{justify-content:center}
+}
+</style>
+</head>
+<body class="static sale-on">
+
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+
+<!-- ════════ NAV ════════ -->
+<header class="top">
+  <a class="brand" href="#top" aria-label="Pastime Auto Wash home">
+    <span class="word">PASTIME <span class="goldtext">AUTO WASH</span></span>
+  </a>
+  <nav class="links" id="navLinks" aria-label="Main">
+    <a href="#menu">Wash Menu</a>
+    <a href="#store">Store</a>
+    <a href="#arcade">Game</a>
+    <a href="#textclub" data-sms-on="Free Wash">Text Club</a>
+    <a href="#locations">Locations</a>
+  </nav>
+  <div class="hdrCtas">
+    <a class="cta gold" href="#arcade">Play Bubble Ball</a>
+    <a class="cta" href="#menu">Go Unlimited</a>
+    <button class="navBtn" id="navBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ════════ CARD BALANCE — one number checks everything ════════ -->
+<div class="balbar" id="balance">
+  <span class="balLbl"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Check any card balance</span>
+  <input id="balNum" inputmode="numeric" placeholder="Gift card, wash book, or tag number" aria-label="Card number">
+  <button class="cta gold" id="balBtn">Check Balance</button>
+  <span class="balMsg" id="balMsg" aria-live="polite"></span>
+</div>
+
+<!-- ════════ MASTHEAD BANNER ════════ -->
+<div class="masthead">
+  <img src="assets/banner.webp" alt="Pastime Auto Wash — crimson, white and blue foam wave">
+  <div class="topBubbles" id="topBubbles" aria-hidden="true"></div>
+</div>
+
+<!-- ════════ HERO + BUBBLE BALL ════════ -->
+<div class="hero">
+  <div class="heroPhoto" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/hero-frame.webp">
+      <source src="assets/tunnel.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="eyebrow">★ OROVILLE'S FAVORITE CAR WASH ★</p>
+  <h1>Get unlimited washing<br>for the cost of <span class="goldtext pop">1 wash</span></h1>
+  <p class="lede">Family owned, free vacuums with every wash, and a crew that towel-dries like it's the bottom of the ninth. <span id="fromPrice">Unlimited plans from $12 your first month</span> — and a high score board waiting at the bottom of the page.</p>
+  <div class="heroCtas">
+    <a class="cta" href="#menu">See the Wash Menu</a>
+    <a class="cta gold" href="#locations" data-sms-on="Get a Free Wash" data-sms-href="#textclub">Hours &amp; Directions</a>
+    <a class="cta navy" href="#arcade">Play Bubble Ball</a>
+  </div>
+
+  <!-- drip divider echoing the banner -->
+  <svg class="drips" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#C8102E" d="M0,0 L1440,0 L1440,18 C1400,20 1380,44 1360,44 C1340,44 1330,20 1290,22 C1250,24 1245,58 1225,58 C1205,58 1200,22 1160,20 C1120,18 1110,38 1090,38 C1070,38 1060,18 1020,20 C980,22 975,50 955,50 C935,50 930,20 890,18 C850,16 840,34 820,34 C800,34 790,16 750,18 C710,20 705,64 685,64 C665,64 660,20 620,18 C580,16 570,30 550,30 C530,30 520,16 480,18 C440,20 435,46 415,46 C395,46 390,18 350,18 C310,18 300,40 280,40 C260,40 250,16 210,18 C170,20 165,54 145,54 C125,54 120,18 80,18 C40,18 30,26 0,24 Z"/>
+  </svg>
+</div>
+
+<!-- ════════ WASH MENU (from the poster) ════════ -->
+<section id="menu">
+  <div class="menuPhoto" aria-hidden="true"></div>
+  <p class="kicker">2610 Olive Hwy</p>
+  <h2><span class="metal">The Wash Menu</span></h2>
+  <p class="sub">Four ways to shine. Every wash includes free vacuums — go unlimited and wash as often as you like for one flat monthly price.</p>
+
+  <div class="badges">
+    <div class="badge-un">
+      <div class="l1">Get Unlimited</div>
+      <div class="l2 metal">Washing for the cost of 1 wash</div>
+    </div>
+    <a class="badge-sms smsOnly" href="#textclub">
+      <span class="ph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/><path d="M14.5 6.5l3.2-3.2M17.7 6.5l-3.2-3.2" opacity="0"/><path d="M15 5l4-1-1 4" opacity="0"/></svg></span>
+      <span class="t">Sign up for <b>text alerts</b><br>and get a <b>free wash</b></span>
+    </a>
+  </div>
+
+  <div class="menu" id="washMenu">
+    <article class="mcard">
+      <div class="flag" aria-hidden="true"></div>
+      <div class="body">
+        <h3><span class="metal">Mike's Ultimate Special</span></h3>
+        <ul>
+          <li>Ceramic Sealant</li><li>Wheel Cleaning</li>
+          <li>Triple Coat Polish</li><li>Towel Dry</li>
+          <li>UV Guard</li><li>Fragrance</li>
+          <li>Tire Shine</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="pricePuck">
+          <div class="big"><sup>$</sup>25</div>
+          <div class="sw">Single Wash</div>
+          <div class="mo"><b>$60</b> Unlimited<br>Monthly</div>
+        </div>
+        <p class="saleLine"><span>Sale</span>First month <b>$25</b><small>then $60 a month</small></p>
+        <button class="cta gold buyBtn" data-plan="mikes-ultimate">Go Unlimited</button>
+      </div>
+    </article>
+
+    <article class="mcard">
+      <div class="flag" aria-hidden="true"></div>
+      <div class="body">
+        <h3><span class="metal">Grand Slam Wash</span></h3>
+        <ul>
+          <li>Triple Coat Polish</li><li>Wheel Cleaning</li>
+          <li>UV Guard</li><li>Towel Dry</li>
+          <li>Tire Shine</li><li>Fragrance</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="pricePuck">
+          <div class="big"><sup>$</sup>20</div>
+          <div class="sw">Single Wash</div>
+          <div class="mo"><b>$50</b> Unlimited<br>Monthly</div>
+        </div>
+        <p class="saleLine"><span>Sale</span>First month <b>$20</b><small>then $50 a month</small></p>
+        <button class="cta buyBtn" data-plan="grand-slam">Go Unlimited</button>
+      </div>
+    </article>
+
+    <article class="mcard">
+      <div class="flag" aria-hidden="true"></div>
+      <div class="body">
+        <h3><span class="metal">Home Run Wash</span></h3>
+        <ul>
+          <li>Triple Coat Polish</li><li>Towel Dry</li>
+          <li>Wheel Cleaning</li><li>Fragrance</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="pricePuck">
+          <div class="big"><sup>$</sup>16</div>
+          <div class="sw">Single Wash</div>
+          <div class="mo"><b>$30</b> Unlimited<br>Monthly</div>
+        </div>
+        <p class="saleLine"><span>Sale</span>First month <b>$16</b><small>then $30 a month</small></p>
+        <button class="cta buyBtn" data-plan="home-run">Go Unlimited</button>
+      </div>
+    </article>
+
+    <article class="mcard">
+      <div class="flag" aria-hidden="true"></div>
+      <div class="body">
+        <h3><span class="metal">Base Hit Wash</span></h3>
+        <ul>
+          <li>Basic Wash</li><li>Towel Dry</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="pricePuck">
+          <div class="big"><sup>$</sup>12</div>
+          <div class="sw">Single Wash</div>
+          <div class="mo"><b>$20</b> Unlimited<br>Monthly</div>
+        </div>
+        <p class="saleLine"><span>Sale</span>First month <b>$12</b><small>then $20 a month</small></p>
+        <button class="cta buyBtn" data-plan="base-hit">Go Unlimited</button>
+      </div>
+    </article>
+  </div>
+  <p class="finePlan"><span class="saleOnly">Membership sale: your first month of any unlimited plan costs the same as one wash, then it renews each month at the unlimited price shown. No contracts — cancel anytime. </span>Monthly recurring plans for personal use. Unlimited redemptions of your plan's wash. See an attendant for your permanent windshield tag.</p>
+</section>
+
+<!-- ════════ SONNY'S EMBEDDED STORE (live inventory via API) ════════ -->
+<section id="store">
+  <p class="kicker">The Pro Shop</p>
+  <h2>Buy washes online</h2>
+  <p class="sub" id="storeSub">Unlimited plans, single washes, wash books, and gift cards. Checkout opens our secure online store in a new tab.</p>
+  <div class="storeTabs" id="storeTabs" role="tablist">
+    <button class="on" data-cat="recurring">Unlimited Plans</button>
+    <button data-cat="prepaidWash">Single Washes</button>
+    <button data-cat="washbook">Wash Books</button>
+    <button data-cat="giftcard">Gift Cards</button>
+  </div>
+  <div class="prodGrid" id="storeGrid"></div>
+  <p class="storeStatus" id="storeStatus" aria-live="polite"></p>
+</section>
+
+<!-- ════════ TICKER ════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="tickerTrack">
+    <span>★ Free vacuums with every wash</span><span>★ Nextdoor Neighborhood Favorite '17 '18 '19 '23</span><span>★ Hand towel-dry finish</span><span>★ No contracts — cancel anytime</span>
+    <span>★ Free vacuums with every wash</span><span>★ Nextdoor Neighborhood Favorite '17 '18 '19 '23</span><span>★ Hand towel-dry finish</span><span>★ No contracts — cancel anytime</span>
+  </div>
+</div>
+
+<!-- ════════ TWILIO SMS SIGN-UP ════════ -->
+<section id="textclub">
+  <p class="kicker">The Dugout Club</p>
+  <h2 data-sms-on='Sign up for <span class="goldtext">text alerts</span><br>and get a free wash'>Text alerts are <span class="goldtext">on deck</span></h2>
+  <p class="sub" data-sms-on="Join the Pastime text list and your first wash is on the house — plus members-only coupons, flash deals, and rainy-day specials all season long.">Our text club for coupons and specials is coming soon. Sign-ups aren't open yet.</p>
+  <div class="smsCard locked" id="smsCard">
+    <span class="soonBadge">Coming Soon</span>
+    <h3 data-sms-on='Text in → get a <span class="free">free wash</span>'>Text club <span class="free">coming soon</span></h3>
+    <form class="smsForm" id="smsForm">
+      <div class="row">
+        <input type="text" id="smsName" placeholder="First name (optional)" aria-label="First name (optional)" autocomplete="given-name" disabled>
+        <input type="tel" id="smsPhone" placeholder="Mobile number" aria-label="Mobile number" inputmode="tel" autocomplete="tel" required disabled>
+      </div>
+      <label class="consent">
+        <input type="checkbox" id="smsConsent" required disabled>
+        <span>I agree to receive recurring automated marketing texts (e.g. coupons, deal offers) from Pastime Auto Wash at the number provided. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel.</span>
+      </label>
+      <button class="cta" type="submit" id="smsBtn" data-sms-on="Send My Free Wash" disabled>Coming Soon</button>
+      <p class="smsMsg" id="smsMsg" aria-live="polite"></p>
+    </form>
+    <p class="lockedNote">Sign-ups aren't open yet. Questions in the meantime? Call <a href="tel:+15305331396">(530) 533-1396</a>.</p>
+  </div>
+</section>
+
+<!-- ════════ REVIEWS (live from Google, 4★+) ════════ -->
+<section id="reviews">
+  <p class="kicker">The Box Score</p>
+  <h2>What Oroville <span class="goldtext">says</span></h2>
+  <div class="revHead">
+    <span class="revScore" id="revScore">4.1</span>
+    <span class="revStars" id="revStars">★★★★☆</span>
+    <span class="revCount" id="revCount">332 Google reviews</span>
+  </div>
+  <p class="sub" id="revSub">A look around the wash. See what our customers say on Google.</p>
+  <div class="carousel" aria-label="Photos of Pastime Auto Wash">
+    <button class="carBtn prev" id="carPrev" aria-label="Previous photo">‹</button>
+    <div class="carTrack" id="carTrack"></div>
+    <button class="carBtn next" id="carNext" aria-label="Next photo">›</button>
+  </div>
+  <div class="revGrid" id="revGrid"></div>
+  <p class="revFoot" id="revFoot"><a href="https://www.google.com/maps/place/?q=place_id:ChIJdQ_pvS60nIARpmSimbnLT8c" target="_blank" rel="noopener" data-track="reviews_click">Read our reviews on Google →</a></p>
+</section>
+
+<!-- ════════ FAMILY STORY ════════ -->
+<section id="story">
+  <div class="storyWrap">
+    <figure>
+      <img id="storyImg" src="assets/story.webp" alt="Pastime Auto Wash on Olive Hwy in Oroville">
+      <figcaption>Olive Hwy · Oroville, Calif.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">The Home Team</p>
+      <h2>Family owned.<br><span class="goldtext">Oroville proud.</span></h2>
+      <div class="chips">
+        <span class="chip">Family Owned &amp; Operated</span>
+        <span class="chip">20+ Years on Olive Hwy</span>
+        <span class="chip">4× Nextdoor Neighborhood Favorite</span>
+      </div>
+      <p class="storyBody">Pastime has been washing Oroville's cars for <b>more than two decades</b> — same family, same corner of Olive Hwy. The big chains are rolling into town with investor money; we're the crew that <b>hand towel-dries every car</b>, remembers your truck, and sponsors the teams your kids play on. Voted a <b>Nextdoor Neighborhood Favorite</b> by our neighbors in 2017, 2018, 2019 and 2023 — because around here, clean cars are a community thing.</p>
+      <a class="cta" href="#menu" data-track="story_cta">Join the Home Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ BUBBLE BALL ARCADE ════════ -->
+<section id="arcade">
+  <p class="kicker">The Pastime Arcade</p>
+  <h2>Bubble <span class="goldtext">Ball</span></h2>
+  <p class="sub">You against the tunnel brush. Top five scores live on the board — put your initials up.</p>
+  <div class="scoreboard" id="game">
+    <div class="sb-head">
+      <span class="tag">Now Playing</span>
+      <span class="title goldtext">BUBBLE BALL™</span>
+      <span class="tag">Pastime Arcade</span>
+    </div>
+    <div class="sb-scores" aria-live="polite">
+      <div class="cell"><div class="lbl">You</div><div class="num you" id="scoreYou">0</div></div>
+      <div class="cell"><div class="lbl">High</div><div class="num" id="scoreHigh">0</div></div>
+      <div class="cell"><div class="lbl">Machine</div><div class="num" id="scoreCpu">0</div></div>
+    </div>
+    <div id="gameWrap">
+      <canvas id="pong" width="820" height="440" aria-label="Bubble Ball pong game. Move your brush to keep the bubble in play."></canvas>
+
+      <div class="overlay" id="ovStart">
+        <h3>You vs. The Machine.</h3>
+        <p>Slide your foam brush to return the bubble. Every shot you sneak past the tunnel brush is a point — how long can you last?</p>
+        <button class="cta gold" id="btnStart">Play Ball</button>
+        <p class="mini">Touch • Mouse • ← → keys</p>
+      </div>
+
+      <div class="overlay hidden" id="ovOver">
+        <h3>Rained out!</h3>
+        <p id="overMsg">Final score: 0. The Machine tips its cap.</p>
+        <div class="phoneRow initialsRow" id="initialsRow" style="display:none">
+          <input type="text" id="initials" maxlength="3" placeholder="AAA" aria-label="Your initials">
+          <button class="cta" id="btnSaveHs">Save Score</button>
+        </div>
+        <ol class="hs-list" id="hsList"></ol>
+        <button class="cta gold" id="btnAgain">Play Again</button>
+      </div>
+
+          </div>
+      </div>
+
+</section>
+
+<!-- ════════ LOCATIONS ════════ -->
+<section id="locations">
+  <p class="kicker">Home &amp; Away</p>
+  <h2>Two fields, one team</h2>
+  <div class="locGrid">
+    <div class="loc">
+      <h3>Express Tunnel</h3>
+      <p class="addr">2610 Olive Hwy, Oroville, CA 95966</p>
+      <p class="hrs" id="tunnelHrs">Mon–Sat 8am–5pm • Sun 9am–5pm</p>
+      <p><a href="tel:+15305331396">(530) 533-1396</a> • <a href="https://maps.google.com/?q=2610+Olive+Hwy+Oroville+CA" target="_blank" rel="noopener">Directions</a></p>
+    </div>
+    <div class="loc closed" id="selfLoc">
+      <h3>Self Service</h3>
+      <p class="addr">2511 5th Ave, Oroville, CA 95966</p>
+      <span class="closedBadge">Temporarily closed for upgrades</span>
+      <p class="hrs">New equipment on the way — reopening soon, better than ever.</p>
+      <p><a href="tel:+15305331396">(530) 533-1396</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════ CART ════════ -->
+<button id="cartFab" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 3h2.5l2.2 12.2a1.5 1.5 0 0 0 1.48 1.3h7.9a1.5 1.5 0 0 0 1.46-1.14L20.5 8H6"/></svg> Cart <b id="cartCount">0</b></button>
+<aside id="cartDrawer" aria-label="Shopping cart">
+  <div class="cd-head"><h3>Your Cart</h3><button id="cartClose" aria-label="Close cart">×</button></div>
+  <div class="cd-items" id="cartItems"></div>
+  <div class="cd-foot">
+    <div class="cd-total"><span>Subtotal</span><span id="cartTotal">$0.00</span></div>
+    <button class="cta" id="btnCheckout">Checkout</button>
+  </div>
+</aside>
+
+<!-- ════════ CHECKOUT MODAL ════════ -->
+<div id="ckModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="ck-card">
+    <div id="ckForm">
+      <h3>Checkout</h3>
+      <p class="muted">Secure checkout at the Olive Hwy register. Your wash code shows up the second payment clears.</p>
+      <div class="ck-totals" id="ckTotals"><div><span>Getting your total…</span><span></span></div></div>
+      <div class="ck-grid">
+        <label>First name<input id="ckFirst" autocomplete="given-name"></label>
+        <label>Last name<input id="ckLast" autocomplete="family-name"></label>
+        <label class="full">Email (receipt)<input id="ckEmail" type="email" autocomplete="email"></label>
+        <label class="full" id="ckPlateWrap" style="display:none">License plate (for your unlimited plan)<input id="ckPlate" placeholder="ABC123" maxlength="10"></label>
+        <label class="full">Name on card<input id="ckName" autocomplete="cc-name"></label>
+        <label class="full">Card number<input id="ckCard" inputmode="numeric" autocomplete="cc-number" maxlength="16"></label>
+        <label>Exp month<input id="ckMo" inputmode="numeric" placeholder="MM" maxlength="2"></label>
+        <label>Exp year<input id="ckYr" inputmode="numeric" placeholder="YY" maxlength="2"></label>
+        <label>CVC<input id="ckCvc" inputmode="numeric" maxlength="4"></label>
+        <label>ZIP<input id="ckZip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></label>
+        <label class="full">Billing address<input id="ckAddr" autocomplete="street-address"></label>
+        <label>City<input id="ckCity" autocomplete="address-level2"></label>
+        <label>State<input id="ckState" placeholder="CA" maxlength="2"></label>
+      </div>
+      <p class="ckMsg" id="ckMsg" aria-live="polite"></p>
+      <div class="ck-actions">
+        <button class="cta navy" id="ckCancel">Cancel</button>
+        <button class="cta" id="ckPay">Pay Now</button>
+      </div>
+    </div>
+    <div id="ckDone" class="ck-receipt" style="display:none">
+      <h3>You're all set</h3>
+      <p class="muted" id="ckDoneSummary"></p>
+      <div class="barcode" id="ckBarcode"></div>
+      <p class="muted">Show this code at the pay station or to an attendant. A receipt was emailed to you.</p>
+      <div class="ck-actions"><button class="cta gold" id="ckCloseDone">Done</button></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="stars">★ ★ ★</div>
+  <nav class="flinks" aria-label="Account">
+    <a href="https://pastime.mywashaccount.com" target="_blank" rel="noopener" data-track="manage_plan_click">Manage My Plan</a>
+    <a href="#balance" class="needsBackend">Check a Card Balance</a>
+    <a href="#textclub" data-sms-on="Free Wash">Text Club</a>
+    <a href="tel:+15305331396">Call Us</a>
+  </nav>
+  <p>© <span id="yr"></span> Pastime Auto Wash • Oroville, California • Family owned &amp; operated</p>
+  <p>pastimeautowash.com • (530) 533-1396 • pastimeaw@gmail.com</p>
+</footer>
+
+<script src="settings.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   CONFIG — everything you tweak lives here
+   ═══════════════════════════════════════════════════════════════ */
+/* Everything editable lives in settings.js (window.PASTIME). If that file is
+   missing or has a typo, the page still works with the values written into
+   the HTML above. */
+const S = (typeof window.PASTIME === 'object' && window.PASTIME) || {};
+const ADV = S.advanced || {};
+const CONFIG = {
+  backendLive: ADV.backendLive === true,          // server.js running on this domain?
+  apiBase:     ADV.apiBase || '/api',
+  siteCode:    ADV.siteCode || 'MAIN',
+  smsEnabled:  S.textClub === true,
+  smsEndpoint: ADV.smsEndpoint || '/api/sms/signup',
+  saleActive:  S.sale !== false,
+  storeUrl:    S.storeUrl || 'https://pastime.mywashaccount.com',
+};
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WASHES = Array.isArray(S.washes) && S.washes.length ? S.washes : null;
+const PRICE = WASHES
+  ? { minSingle: Math.min(...WASHES.map(w=>w.single)), maxSingle: Math.max(...WASHES.map(w=>w.single)),
+      minFirst:  Math.min(...WASHES.map(w=>w.firstMonth ?? w.single)), minMonthly: Math.min(...WASHES.map(w=>w.monthly)) }
+  : { minSingle:12, maxSingle:25, minFirst:12, minMonthly:20 };
+
+/* ── draw the page from settings.js ─────────────────────────── */
+(()=>{
+  const $=id=>document.getElementById(id);
+  if(WASHES){
+    $('washMenu').innerHTML = WASHES.map((w,i)=>`
+    <article class="mcard">
+      <div class="flag" aria-hidden="true"></div>
+      <div class="body">
+        <h3><span class="metal">${esc(w.name)}</span></h3>
+        <ul>${(w.includes||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      </div>
+      <div class="side">
+        <div class="pricePuck">
+          <div class="big"><sup>$</sup>${esc(w.single)}</div>
+          <div class="sw">Single Wash</div>
+          <div class="mo"><b>$${esc(w.monthly)}</b> Unlimited<br>Monthly</div>
+        </div>
+        <p class="saleLine"><span>Sale</span>First month <b>$${esc(w.firstMonth ?? w.single)}</b><small>then $${esc(w.monthly)} a month</small></p>
+        <button class="cta ${i===0?'gold ':''}buyBtn" data-plan="${esc(w.id||w.name)}">Go Unlimited</button>
+      </div>
+    </article>`).join('');
+  }
+  $('fromPrice').textContent = CONFIG.saleActive
+    ? `Unlimited plans from $${PRICE.minFirst} your first month`
+    : `Unlimited plans from $${PRICE.minMonthly} a month`;
+  if(S.tunnelHours) $('tunnelHrs').textContent = S.tunnelHours;
+  if(S.storyPhoto) $('storyImg').src = S.storyPhoto;
+  if(Array.isArray(S.ticker) && S.ticker.length){
+    const one = S.ticker.map(t=>`<span>★ ${esc(t)}</span>`).join('');
+    $('tickerTrack').innerHTML = one + one;
+  }
+  const ss = S.selfService;
+  if(ss){
+    const el=$('selfLoc'), addr='2511 5th Ave, Oroville, CA 95966', tel='<a href="tel:+15305331396">(530) 533-1396</a>';
+    el.classList.toggle('closed', ss.open !== true);
+    el.innerHTML = ss.open === true
+      ? `<h3>Self Service</h3><p class="addr">${addr}</p><p class="hrs">${esc(ss.hoursWhenOpen||'Open 24/7')}</p>
+         <p>${tel} • <a href="https://maps.google.com/?q=2511+5th+Ave+Oroville+CA" target="_blank" rel="noopener">Directions</a></p>`
+      : `<h3>Self Service</h3><p class="addr">${addr}</p><span class="closedBadge">${esc(ss.closedBadge||'Temporarily closed')}</span>
+         <p class="hrs">${esc(ss.closedNote||'')}</p><p>${tel}</p>`;
+  }
+})();
+const LIVE = CONFIG.backendLive === true;
+const SMS_ON = CONFIG.smsEnabled === true && !!CONFIG.smsEndpoint;
+document.body.classList.toggle('static', !LIVE);
+document.body.classList.toggle('sale-on', CONFIG.saleActive === true);
+document.body.classList.toggle('sms-on', SMS_ON);
+
+/* ── phone menu ─────────────────────────────────────────────── */
+(()=>{ const btn=document.getElementById('navBtn'), nav=document.getElementById('navLinks');
+  const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
+  btn.addEventListener('click',()=>set(!nav.classList.contains('open')));
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+})();
+
+/* ── text club copy: the page ships in "coming soon" wording; when
+   the club is on, swap in the live wording stored on each element ── */
+if(SMS_ON){
+  document.querySelectorAll('[data-sms-on]').forEach(el=>{
+    el.innerHTML=el.dataset.smsOn; if(el.dataset.smsHref) el.setAttribute('href',el.dataset.smsHref);
+  });
+  document.getElementById('smsCard').classList.remove('locked');
+  document.querySelectorAll('#smsForm input,#smsForm button').forEach(el=>el.disabled=false);
+}
+
+
+/* ── $30k polish: reveals, nav, progress, count-ups ─────────── */
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress + condensing nav */
+  const prog=document.getElementById('prog'), top=document.querySelector('header.top');
+  addEventListener('scroll',()=>{
+    const d=document.documentElement;
+    prog.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+    top.classList.toggle('scrolled', d.scrollTop>40);
+  },{passive:true});
+
+  /* auto-tag reveal targets with stagger */
+  const tag=(sel,step=.12)=>document.querySelectorAll(sel).forEach((el,i)=>{
+    el.classList.add('rv'); el.style.setProperty('--rd',(Math.min(i,6)*step)+'s');
+  });
+  tag('section .kicker,section h2,section .sub,section .revHead',0);
+  tag('.mcard'); tag('#menu .badges>*'); tag('.prod',.08); tag('.rev',.1);
+  tag('.loc'); tag('.smsCard',0); tag('.scoreboard',0); tag('#story .storyWrap>*',.15);
+  tag('.carousel',0); tag('.storeTabs',0);
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  /* price count-up when menu cards reveal */
+  if(!reduce){
+    const cu=new IntersectionObserver(es=>es.forEach(e=>{
+      if(!e.isIntersecting)return; cu.unobserve(e.target);
+      e.target.querySelectorAll('.pricePuck .big, .pricePuck .mo b').forEach(el=>{
+        const node=[...el.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.nodeValue)); if(!node)return;
+        const m=node.nodeValue.match(/(\d+)/);
+        const target=+m[1], pre=node.nodeValue.slice(0,m.index), post=node.nodeValue.slice(m.index+m[1].length);
+        const t0=performance.now(), dur=900;
+        const step=t=>{const p=Math.min((t-t0)/dur,1), v=Math.round(target*(1-Math.pow(1-p,3)));
+          node.nodeValue=pre+v+post; if(p<1)requestAnimationFrame(step);};
+        requestAnimationFrame(step);
+      });
+    }),{threshold:.4});
+    document.querySelectorAll('.mcard').forEach(el=>cu.observe(el));
+  }
+})();
+
+/* ── footer year ────────────────────────────────────────────── */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ── floating banner bubbles ────────────────────────────────── */
+(()=>{ const wrap=document.getElementById('topBubbles'); if(!wrap)return;
+  for(let i=0;i<11;i++){ const b=document.createElement('span');
+    const s=10+Math.random()*40;
+    const x=3+Math.random()*92, y=4+Math.random()*70;
+    b.style.cssText=`left:${x}%;top:${y}%;width:${s}px;height:${s}px;
+      --dx:${(Math.random()*46-23)|0}px;--dy:${(Math.random()*34-17)|0}px;
+      --tx:${(5+Math.random()*6).toFixed(1)}s;--ty:${(4+Math.random()*7).toFixed(1)}s;
+      --d1:-${(Math.random()*6).toFixed(1)}s;--d2:-${(Math.random()*6).toFixed(1)}s;
+      opacity:${(0.5+Math.random()*0.45).toFixed(2)}`;
+    wrap.appendChild(b);} })();
+
+/* ── ambient bubbles ────────────────────────────────────────── */
+(()=>{ const wrap=document.getElementById('bubbles');
+  for(let i=0;i<18;i++){ const b=document.createElement('span');
+    const s=8+Math.random()*34;
+    b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*12}s;--drift:${(Math.random()*120-60)|0}px`;
+    wrap.appendChild(b);} })();
+
+/* ── analytics: lightweight first-party event tracker ───────────
+   Sends {event, meta} to /api/track (batched, sendBeacon-friendly).
+   In mock mode it just logs. If you later add GA4, events forward
+   to gtag automatically. ── */
+const track=(event,meta={})=>{
+  try{
+    if(window.gtag) gtag('event',event,meta);
+    if(!LIVE) return;
+    const payload=JSON.stringify({event,meta,path:location.pathname,t:Date.now()});
+    navigator.sendBeacon
+      ? navigator.sendBeacon(CONFIG.apiBase+'/track', new Blob([payload],{type:'application/json'}))
+      : fetch(CONFIG.apiBase+'/track',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true});
+  }catch(e){}
+};
+track('page_view');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-track]');if(t)track(t.dataset.track);});
+
+/* ── safe storage (works in sandboxed previews too) ─────────── */
+const store = (()=>{ let mem={};
+  try{ localStorage.setItem('_t','1'); localStorage.removeItem('_t');
+    return { get:k=>localStorage.getItem(k), set:(k,v)=>localStorage.setItem(k,v) };
+  }catch(e){ return { get:k=>mem[k]??null, set:(k,v)=>{mem[k]=v} }; } })();
+
+/* ═══════════════════════════════════════════════════════════════
+   API LAYER — talks to server.js, or serves mock data for preview
+   ═══════════════════════════════════════════════════════════════ */
+async function api(path, body){
+  if(!LIVE) throw new Error('This feature needs the store server.');
+  const res = await fetch(CONFIG.apiBase+path, {
+    method: body?'POST':'GET',
+    headers:{'Content-Type':'application/json'},
+    body: body?JSON.stringify(body):undefined,
+  });
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+/* ── balance checker: one number, every card type ───────────── */
+document.getElementById('balBtn').addEventListener('click', async ()=>{
+  const msg=document.getElementById('balMsg');
+  const num=document.getElementById('balNum').value.replace(/\s/g,'');
+  if(num.length<4){msg.textContent='Enter your card or tag number.';msg.className='balMsg err';return;}
+  msg.textContent='Checking gift cards, wash books, and tags…';msg.className='balMsg';
+  try{
+    track('balance_check');
+    const {results}=await api('/balance',{number:num});
+    const hit=results.find(r=>r.found);
+    msg.textContent = hit
+      ? `✅ ${hit.type} ${num}: ${hit.balance!=null?('$'+hit.balance.toFixed(2)+' remaining'):(hit.status||'Active')}`
+      : `No gift card, wash book, or tag found for ${num}. Double-check the number or see an attendant.`;
+    msg.className='balMsg '+(hit?'ok':'err');
+  }catch(e){msg.textContent='Balance check is unavailable right now — try again shortly.';msg.className='balMsg err';}
+});
+document.getElementById('balNum').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('balBtn').click();});
+
+/* ── live store ─────────────────────────────────────────────── */
+const storeState={inventory:null,cat:'recurring'};
+const money=v=>'$'+Number(v).toFixed(2);
+
+function prodMeta(cat,p){
+  if(cat==='recurring') return `Unlimited ${p.applicableWash||'washes'} • billed monthly${p.lprEnabled?' • license-plate entry':''}`;
+  if(cat==='washbook')  return `${p.redemptionLimit||''} washes of ${p.applicableWash||''}`.trim();
+  if(cat==='giftcard')  return p.bonus?`Includes a $${p.bonus} bonus — $${p.max} total value`:'Digital delivery, use on anything';
+  return `One ${p.applicableWash||'wash'} • code delivered instantly`;
+}
+function renderStore(){
+  const grid=document.getElementById('storeGrid'), inv=storeState.inventory;
+  if(!inv){grid.innerHTML='';return;}
+  const list=inv[storeState.cat]||[];
+  grid.innerHTML=list.map(p=>`
+    <div class="prod">
+      <h4>${p.name}</h4>
+      <div class="pprice">${money(p.price)}${storeState.cat==='recurring'?'<small style="font-size:.55em">/mo</small>':''}</div>
+      <div class="pmeta">${prodMeta(storeState.cat,p)}</div>
+      <button class="cta addBtn" data-id="${p.id}">Add to Cart</button>
+    </div>`).join('') || '<p class="storeStatus">Nothing in this aisle right now — check back soon.</p>';
+  grid.querySelectorAll('.addBtn').forEach(b=>b.addEventListener('click',()=>{
+    const p=list.find(x=>x.id===b.dataset.id);
+    addToCart({id:p.id,name:p.name,price:p.price,recurring:storeState.cat==='recurring',qty:1});
+    b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to Cart',1200);
+  }));
+}
+document.getElementById('storeTabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#storeTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  storeState.cat=b.dataset.cat;renderStore();
+});
+(async function loadStore(){
+  const st=document.getElementById('storeStatus');
+  if(!LIVE){
+    /* plain-website mode: four doors into the hosted store */
+    const doors=[
+      ['Unlimited Plans','Wash as often as you like for one flat monthly price.','Shop Plans'],
+      ['Single Washes',`One wash at a time, from $${PRICE.minSingle} to $${PRICE.maxSingle}.`,'Buy a Wash'],
+      ['Wash Books','Prepay a book of washes and have them ready when you need one.','Shop Wash Books'],
+      ['Gift Cards','Give somebody a clean car.','Shop Gift Cards'],
+    ];
+    document.getElementById('storeGrid').innerHTML=doors.map(([t,d,b])=>`
+      <div class="prod">
+        <h4>${t}</h4>
+        <div class="pmeta">${d}</div>
+        <a class="cta" href="${CONFIG.storeUrl}" target="_blank" rel="noopener" data-track="store_click">${b}<span style="position:absolute;left:-9999px"> (opens in a new tab)</span></a>
+      </div>`).join('');
+    return;
+  }
+  document.getElementById('storeSub').textContent='Live from our register — unlimited plans, single washes, wash books, and gift cards. Add to cart and check out right here; your wash code appears instantly.';
+  st.textContent='Loading live inventory…';
+  try{
+    storeState.inventory=await api('/inventory');
+    st.textContent='';
+    renderStore();
+  }catch(e){
+    st.innerHTML=`Couldn't reach the store — you can still <a href="${CONFIG.storeUrl}" target="_blank" rel="noopener" style="color:#FFD34D">buy on our hosted checkout</a>.`;
+  }
+})();
+
+/* ── wash menu buttons → add the matching unlimited plan ────── */
+const TIER_MATCH={'base-hit':'BASE HIT','home-run':'HOME RUN','grand-slam':'GRAND SLAM','mikes-ultimate':'ULTIMATE'};
+document.querySelectorAll('.buyBtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(!LIVE){ track('plan_click',{plan:btn.dataset.plan}); window.open(CONFIG.storeUrl,'_blank','noopener'); return; }
+    const key=TIER_MATCH[btn.dataset.plan]||String(btn.dataset.plan).toUpperCase();
+    const plan=storeState.inventory?.recurring?.find(p=>p.name.toUpperCase().includes(key));
+    if(plan){ addToCart({id:plan.id,name:plan.name,price:plan.price,recurring:true,qty:1}); }
+    else { document.getElementById('store').scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+/* ── reviews: live from Google via server.js (mock in preview) ── */
+const WASH_PHOTOS = {
+  photos:['assets/photo-1.webp','assets/photo-2.webp','assets/photo-3.webp'],
+};
+(async function loadReviews(){
+  let data;
+  const g=id=>document.getElementById(id);
+  if(LIVE){
+    try{ data = await api('/reviews'); }
+    catch(e){ data = null; }
+  }
+  const photos=(data&&data.photos&&data.photos.length)?data.photos:WASH_PHOTOS.photos;
+  g('carTrack').innerHTML=photos.map(src=>`<img src="${src}" alt="Pastime Auto Wash" loading="lazy">`).join('');
+  if(data){
+    g('revScore').textContent=data.rating.toFixed(1);
+    g('revStars').textContent='★'.repeat(Math.round(data.rating))+'☆'.repeat(5-Math.round(data.rating));
+    g('revCount').textContent=`${data.total} Google reviews`;
+    g('revSub').textContent='Straight from our customers — reviews from Google, four stars and up.';
+    g('revFoot').innerHTML=`Reviews from Google · <a href="https://www.google.com/maps/place/?q=place_id:ChIJdQ_pvS60nIARpmSimbnLT8c" target="_blank" rel="noopener">Read all ${data.total} reviews →</a>`;
+  }else{
+    document.body.classList.add('static-reviews');
+  }
+  g('revGrid').innerHTML=((data&&data.reviews)||[]).filter(r=>r.rating>=4).map(r=>`
+    <div class="rev">
+      <span class="stars">${'★'.repeat(r.rating)}</span>
+      <p>${r.text}</p>
+      <span class="who">${r.author}${r.when?' · '+r.when:''}</span>
+    </div>`).join('');
+  // carousel controls + gentle auto-advance
+  const track=g('carTrack');
+  const step=dir=>track.scrollBy({left:dir*(track.clientWidth*.8),behavior:'smooth'});
+  g('carPrev').addEventListener('click',()=>step(-1));
+  g('carNext').addEventListener('click',()=>step(1));
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let auto=setInterval(()=>{
+      const end=track.scrollLeft+track.clientWidth>=track.scrollWidth-8;
+      end?track.scrollTo({left:0,behavior:'smooth'}):step(1);
+    },4500);
+    track.addEventListener('pointerenter',()=>clearInterval(auto));
+  }
+})();
+
+/* ── cart ───────────────────────────────────────────────────── */
+const cart=[];
+const drawer=document.getElementById('cartDrawer');
+function addToCart(item){
+  track('add_to_cart',{id:item.id,name:item.name});
+  const ex=cart.find(i=>i.id===item.id);
+  if(ex)ex.qty++; else cart.push(item);
+  renderCart();openCart();
+}
+function renderCart(){
+  const wrap=document.getElementById('cartItems');
+  document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartTotal').textContent=money(cart.reduce((s,i)=>s+i.price*i.qty,0));
+  wrap.innerHTML=cart.length?cart.map((i,ix)=>`
+    <div class="cd-item">
+      <span class="n">${i.name}${i.qty>1?' ×'+i.qty:''}</span>
+      <span class="p">${money(i.price*i.qty)}</span>
+      <button data-ix="${ix}" aria-label="Remove">✕</button>
+    </div>`).join(''):'<p class="cd-empty">Cart\'s empty — grab a wash!</p>';
+  wrap.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.ix,1);renderCart();}));
+}
+const openCart=()=>drawer.classList.add('open');
+document.getElementById('cartFab').addEventListener('click',openCart);
+document.getElementById('cartClose').addEventListener('click',()=>drawer.classList.remove('open'));
+renderCart();
+
+/* ── checkout ───────────────────────────────────────────────── */
+const ckModal=document.getElementById('ckModal');
+let pendingToken=null;
+document.getElementById('btnCheckout').addEventListener('click', async ()=>{
+  if(!cart.length)return;
+  track('checkout_start',{items:cart.length});
+  drawer.classList.remove('open');ckModal.classList.add('open');
+  document.getElementById('ckForm').style.display='';
+  document.getElementById('ckDone').style.display='none';
+  document.getElementById('ckPlateWrap').style.display=cart.some(i=>i.recurring)?'':'none';
+  const tot=document.getElementById('ckTotals');
+  tot.innerHTML='<div><span>Getting your total…</span><span></span></div>';
+  try{
+    const p=await api('/checkout/pending',{siteCode:CONFIG.siteCode,items:cart.map(i=>({id:i.id,qty:i.qty,price:i.price,recurring:i.recurring}))});
+    pendingToken=p.token;
+    tot.innerHTML=`
+      <div><span>Subtotal</span><span>${money(p.subTotal)}</span></div>
+      <div><span>Tax</span><span>${money(p.totalTax)}</span></div>
+      <div class="tt"><span>Due today</span><span>${money(p.total)}</span></div>`;
+  }catch(e){tot.innerHTML='<div><span>Couldn\'t price the order — try again.</span><span></span></div>';pendingToken=null;}
+});
+document.getElementById('ckCancel').addEventListener('click',()=>ckModal.classList.remove('open'));
+document.getElementById('ckCloseDone').addEventListener('click',()=>ckModal.classList.remove('open'));
+
+document.getElementById('ckPay').addEventListener('click', async ()=>{
+  const $=id=>document.getElementById(id), msg=$('ckMsg');
+  const need=[['ckFirst','first name'],['ckLast','last name'],['ckEmail','email'],['ckName','name on card'],['ckCard','card number'],['ckMo','exp month'],['ckYr','exp year'],['ckCvc','CVC'],['ckAddr','billing address'],['ckCity','city'],['ckState','state'],['ckZip','ZIP']];
+  for(const [id,label] of need){ if(!$(id).value.trim()){msg.textContent='Missing: '+label;msg.className='ckMsg err';return;} }
+  if(cart.some(i=>i.recurring)&&!$('ckPlate').value.trim()){msg.textContent='Your unlimited plan needs a license plate.';msg.className='ckMsg err';return;}
+  if(!pendingToken){msg.textContent='Order expired — close and reopen checkout.';msg.className='ckMsg err';return;}
+  msg.textContent='Processing payment…';msg.className='ckMsg';$('ckPay').disabled=true;
+  try{
+    const r=await api('/checkout/pay',{
+      pendingOrderToken:pendingToken,
+      licensePlate:$('ckPlate').value.trim()||undefined,
+      customer:{firstName:$('ckFirst').value.trim(),lastName:$('ckLast').value.trim(),email:$('ckEmail').value.trim()},
+      paymentInfo:{
+        cardNumber:$('ckCard').value.replace(/\s/g,''),
+        expMonth:+$('ckMo').value, expYear:+$('ckYr').value,
+        securityCode:$('ckCvc').value, cardFullName:$('ckName').value.trim(),
+        address:{address1:$('ckAddr').value.trim(),city:$('ckCity').value.trim(),state:$('ckState').value.trim().toUpperCase(),postalCode:$('ckZip').value.trim()},
+      },
+    });
+    $('ckForm').style.display='none';$('ckDone').style.display='';
+    $('ckDoneSummary').textContent=`Order #${r.transNo} confirmed.`;
+    $('ckBarcode').textContent=r.barCodeNumber||'Code emailed to you';
+    track('purchase',{transNo:r.transNo});
+    cart.length=0;renderCart();
+  }catch(e){msg.textContent=e.message||'Payment didn\'t go through — check your card and try again.';msg.className='ckMsg err';}
+  $('ckPay').disabled=false;
+});
+
+/* ── Twilio SMS signup ──────────────────────────────────────── */
+async function smsSignup(phone, name, source){
+  if(!SMS_ON) throw new Error('Text club is not open yet.');
+  const res = await fetch(CONFIG.smsEndpoint,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({phone,name,source})
+  });
+  if(!res.ok) throw new Error('Signup failed');
+  return res.json();
+}
+const cleanPhone = p => p.replace(/[^\d]/g,'');
+const validPhone = p => cleanPhone(p).length===10 || (cleanPhone(p).length===11 && cleanPhone(p)[0]==='1');
+
+document.getElementById('smsForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  if(!SMS_ON) return;
+  const msg=document.getElementById('smsMsg'), btn=document.getElementById('smsBtn');
+  const phone=document.getElementById('smsPhone').value;
+  if(!validPhone(phone)){ msg.textContent='Enter a valid 10-digit mobile number.'; msg.className='smsMsg err'; return; }
+  btn.disabled=true; msg.textContent='Sending…'; msg.className='smsMsg';
+  try{
+    await smsSignup(cleanPhone(phone), document.getElementById('smsName').value.trim(), 'website-form');
+    msg.textContent='You\'re on the roster — check your texts for your free wash.';
+    msg.className='smsMsg ok'; e.target.reset(); track('sms_signup',{source:'website-form'});
+  }catch(err){ msg.textContent='Something went sideways — try again in a minute.'; msg.className='smsMsg err'; }
+  btn.disabled=false;
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   BUBBLE BALL™ — car wash pong
+   You (foam brush, bottom) vs The Machine (tunnel brush, top).
+   Each ball you sneak past The Machine = 1 point.
+   Miss one and the game's over. High scores live on the board.
+   ═══════════════════════════════════════════════════════════════ */
+(()=>{
+const cvs=document.getElementById('pong'), ctx=cvs.getContext('2d');
+const W=cvs.width, H=cvs.height;
+const $=id=>document.getElementById(id);
+const ovStart=$('ovStart'), ovOver=$('ovOver');
+
+const P={w:130,h:18,x:W/2-65,y:H-42,speed:9,vx:0};          // player brush
+const M={w:150,h:20,x:W/2-75,y:24,max:4.6};                 // machine brush
+const B={x:W/2,y:H/2,r:11,vx:4,vy:5};                        // bubble
+let running=false, score=0, cpu=0, keys={};
+
+const HS_KEY='pastime_bubbleball_hs';
+let highs=JSON.parse(store.get(HS_KEY)||'[]');
+const highBest=()=>highs.length?highs[0].s:0;
+$('scoreHigh').textContent=highBest();
+
+function resetBall(dir=1){
+  B.x=W/2; B.y=H/2;
+  const a=(Math.random()*0.6-0.3);
+  const sp=5+Math.min(score,10)*0.35;                        // speeds up as you score
+  B.vx=Math.sin(a)*sp*(Math.random()<.5?-1:1);
+  B.vy=Math.cos(a)*sp*dir;
+}
+function newGame(){
+  track('game_start');
+  score=0;cpu=0;
+  $('scoreYou').textContent=0;$('scoreCpu').textContent=0;
+  P.x=W/2-P.w/2;M.x=W/2-M.w/2;
+  resetBall(1);running=true;loop();
+}
+
+/* input */
+function movePlayerTo(clientX){
+  const r=cvs.getBoundingClientRect();
+  P.x=((clientX-r.left)/r.width)*W - P.w/2;
+}
+cvs.addEventListener('mousemove',e=>movePlayerTo(e.clientX));
+cvs.addEventListener('touchstart',e=>{e.preventDefault();movePlayerTo(e.touches[0].clientX)},{passive:false});
+cvs.addEventListener('touchmove',e=>{e.preventDefault();movePlayerTo(e.touches[0].clientX)},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')keys[e.key]=true});
+addEventListener('keyup',e=>{keys[e.key]=false});
+
+function step(){
+  if(keys.ArrowLeft)P.x-=P.speed;
+  if(keys.ArrowRight)P.x+=P.speed;
+  P.x=Math.max(0,Math.min(W-P.w,P.x));
+
+  /* machine AI: tracks with capped speed + slight lag */
+  const target=B.x-M.w/2 + Math.sin(Date.now()/300)*18;
+  M.x += Math.max(-M.max,Math.min(M.max,(target-M.x)*0.12));
+  M.x=Math.max(0,Math.min(W-M.w,M.x));
+
+  B.x+=B.vx; B.y+=B.vy;
+  if(B.x<B.r||B.x>W-B.r){B.vx*=-1;B.x=Math.max(B.r,Math.min(W-B.r,B.x));}
+
+  /* player paddle */
+  if(B.vy>0 && B.y+B.r>=P.y && B.y+B.r<=P.y+P.h+14 && B.x>P.x-B.r && B.x<P.x+P.w+B.r){
+    B.vy=-Math.abs(B.vy)*1.03;
+    B.vx += ((B.x-(P.x+P.w/2))/(P.w/2))*3.2;
+    B.y=P.y-B.r;
+  }
+  /* machine paddle */
+  if(B.vy<0 && B.y-B.r<=M.y+M.h && B.y-B.r>=M.y-14 && B.x>M.x-B.r && B.x<M.x+M.w+B.r){
+    B.vy=Math.abs(B.vy)*1.02;
+    B.vx += ((B.x-(M.x+M.w/2))/(M.w/2))*2.2;
+    B.y=M.y+M.h+B.r;
+  }
+  B.vx=Math.max(-11,Math.min(11,B.vx));
+
+  /* scoring */
+  if(B.y<-B.r*2){            // past The Machine → you score
+    score++;$('scoreYou').textContent=score;
+    resetBall(1);
+  }
+  if(B.y>H+B.r*2){           // past you → game over
+    cpu++;$('scoreCpu').textContent=cpu;
+    gameOver();return;
+  }
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  /* field */
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#061542');g.addColorStop(1,'#0A2170');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* center line + diamond */
+  ctx.strokeStyle='rgba(255,255,255,.3)';ctx.setLineDash([10,12]);ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();ctx.setLineDash([]);
+  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(Math.PI/4);
+  ctx.strokeRect(-26,-26,52,52);ctx.restore();
+
+  /* machine brush (top) — spinning tunnel brush */
+  ctx.fillStyle='#C8102E';
+  rounded(M.x,M.y,M.w,M.h,9);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.4)';
+  const t=Date.now()/90;
+  for(let i=0;i<7;i++){const bx=M.x+8+((i*22+t*10)%(M.w-16));ctx.fillRect(bx,M.y+3,4,M.h-6);}
+
+  /* player brush (bottom) — foam brush */
+  ctx.fillStyle='#6FC3F0';
+  rounded(P.x,P.y,P.w,P.h,9);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.55)';
+  for(let i=0;i<6;i++)ctx.fillRect(P.x+10+i*((P.w-20)/5),P.y-5,4,6);
+
+  /* bubble */
+  const bg=ctx.createRadialGradient(B.x-4,B.y-4,2,B.x,B.y,B.r);
+  bg.addColorStop(0,'rgba(255,255,255,.95)');
+  bg.addColorStop(.4,'rgba(190,230,255,.6)');
+  bg.addColorStop(1,'rgba(79,195,247,.28)');
+  ctx.fillStyle=bg;ctx.beginPath();ctx.arc(B.x,B.y,B.r,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(230,248,255,.85)';ctx.lineWidth=1.5;ctx.stroke();
+}
+function rounded(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+function loop(){ if(!running)return; step(); if(running){draw();requestAnimationFrame(loop);} }
+
+/* ── end states ─────────────────────────────────────────────── */
+function renderHs(){
+  document.getElementById('hsList').innerHTML = highs.slice(0,5)
+    .map((h,i)=>`<li><span>${i+1}. ${h.n}</span><b>${h.s}</b></li>`).join('') || '<li>No scores yet — be the first!</li>';
+}
+function gameOver(){
+  track('game_over',{score});
+  running=false;draw();
+  $('overMsg').textContent=`Final score: ${score}. ${score>0?'Solid contact!':'The Machine tips its cap.'}`;
+  const qualifies = score>0 && (highs.length<5 || score>highs[highs.length-1].s || highs.length===0);
+  $('initialsRow').style.display = qualifies ? 'flex':'none';
+  renderHs(); ovOver.classList.remove('hidden');
+}
+$('btnSaveHs').addEventListener('click',()=>{
+  const n=($('initials').value.trim()||'AAA').toUpperCase().slice(0,3);
+  highs.push({n,s:score});highs.sort((a,b)=>b.s-a.s);highs=highs.slice(0,5);
+  store.set(HS_KEY,JSON.stringify(highs));
+  $('scoreHigh').textContent=highBest();
+  $('initialsRow').style.display='none';$('initials').value='';renderHs();
+});
+$('btnStart').addEventListener('click',()=>{ovStart.classList.add('hidden');newGame();});
+$('btnAgain').addEventListener('click',()=>{ovOver.classList.add('hidden');newGame();});
+
+draw();
+})();
+</script>
+</body>
+</html>

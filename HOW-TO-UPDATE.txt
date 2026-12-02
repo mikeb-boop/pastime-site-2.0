@@ -1,0 +1,22 @@
+PASTIME AUTO WASH WEBSITE — HOW TO UPDATE
+
+What is in this folder
+  index.html     the page itself (you should not need to edit it)
+  settings.js    prices, sale on/off, hours, self-service status,
+                 ticker lines, text club on/off, store link
+  assets/        banner, photos and the tunnel video
+
+To change something
+  1. Open settings.js in TextEdit (right-click > Open With > TextEdit).
+  2. Change the value. Each setting has a note above it explaining it.
+  3. Save.
+  4. Double-click index.html to preview the change on your own computer.
+  5. Upload the whole folder to your web host again.
+
+To swap a photo
+  Replace the file in assets/ with a new one of the same name.
+  For the "Family owned" photo, add your picture to assets/ and put
+  its name on the storyPhoto line in settings.js.
+
+Or just ask Claude: "end the membership sale", "switch to summer
+hours", "self service is open again" — and upload the folder it returns.
