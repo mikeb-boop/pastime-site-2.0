@@ -124,7 +124,7 @@
     // ---------- cancel form ----------
     function mailtoFor(d) {
       var body = 'Please cancel my Pastime Auto Wash membership.\n\nFirst name on plan: ' + d.firstName + '\nLast name on plan: ' + d.lastName + '\nLast 4 of card on file: ' + d.last4 + '\nWindow tag barcode: ' + (d.barcode || '(not provided)') + '\n';
-      return 'mailto:' + C.supportEmail + '?subject=' + encodeURIComponent('Cancellation request - ' + d.firstName + ' ' + d.lastName) + '&body=' + encodeURIComponent(body);
+      return 'mailto:' + C.supportEmail + '?subject=' + encodeURIComponent('[HIGH PRIORITY] Cancellation request - ' + d.firstName + ' ' + d.lastName) + '&body=' + encodeURIComponent(body);
     }
     function showCancelForm() {
       if (msgs.querySelector('.paw-form')) { scroll(); return; }
@@ -158,7 +158,7 @@
           row.remove();
           var node = el('div', 'paw-bubble'); linkify(node, res.message || 'Request received.');
           if (res.mode === 'mailto' && /^mailto:/.test(res.mailto || '') && res.mailto.indexOf('mailto:' + C.supportEmail) === 0) {
-            var a = el('a', 'paw-btn paw-gold', 'Email my details to ' + C.supportEmail); a.href = res.mailto; node.appendChild(document.createElement('br')); node.appendChild(a);
+            var a = el('a', 'paw-btn paw-gold', 'Email my details to ' + C.supportEmail); a.href = mailtoFor(d); node.appendChild(document.createElement('br')); node.appendChild(a);
           }
           addBot('', node);
         }).catch(function (e) {
