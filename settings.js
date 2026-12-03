@@ -90,13 +90,23 @@ window.PASTIME = {
     storeUrl: 'https://buyawash.com',
   },
 
+  /* ── CHRISTMAS ────────────────────────────────────────────────────
+     true  = string lights, falling snow, and the WashCard gift popup
+             the first time someone opens the site during a visit
+     false = all of that stays off. Set this after the holidays.
+     christmasPromo: false hides only the popup and leaves the lights.  */
+  christmas: true,
+  christmasPromo: true,
+
   /* ── ADVANCED — the add-ons server ──────────────────────────────── */
   advanced: {
     /* Address of the add-ons server running on the Linux box, with no slash at the end,
-       for example 'https://api.pastimeautowash.com'. Leave '' to keep the add-ons off.
-       When set, the page shows the card balance checker and live Google reviews
-       whenever that server says they are ready, and hides them if it can't be reached. */
-    addonsUrl: '',
+       for example 'https://api.pastimeautowash.com'. Leave '' to keep live Google
+       reviews and visit counting off.
+       When set, the page shows live reviews whenever that server says they are ready,
+       and hides them if it can't be reached.
+       Card balances open Sonny's own lookup page (the button at the top of the site). */
+    addonsUrl: 'https://api.mikeberger.app',
 
     /* Leave these alone. backendLive is only for a full store server on this same domain. */
     backendLive: false,

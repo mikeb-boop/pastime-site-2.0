@@ -18,10 +18,20 @@ To swap a photo
   For the "Family owned" photo, add your picture to assets/ and put
   its name on the storyPhoto line in settings.js.
 
-Card balance checker and live Google reviews
-  These come from the add-ons server on your Linux box. Once it has a
-  public https address, put that address on the addonsUrl line in
-  settings.js. Set it back to '' to switch them off.
+Card balance
+  The "Check any card balance" button opens Sonny's lookup page in a
+  new tab. It works for Memberships, Wash Books and Gift Cards — the
+  number printed under the barcode on the card or tag. Nothing to edit
+  for that.
+
+Live Google reviews
+  These come from the add-ons server on your Linux box. Its address is
+  the addonsUrl line in settings.js. Set it back to '' to switch them off.
+
+Christmas lights, snow and the gift popup
+  christmas: true in settings.js turns them on.
+  christmas: false turns all of it off after the holidays.
+  christmasPromo: false turns off only the popup and leaves the lights.
 
 Or just ask Claude: "end the membership sale", "switch to summer
 hours", "self service is open again" — and upload the folder it returns.
