@@ -1346,9 +1346,20 @@ document.body.classList.toggle('sms-on', SMS_ON);
 
 /* ── Christmas: lights, snow, stocking-stuffer promo ───────────
    Both follow settings.js. christmas: false hides everything.
-   christmasPromo: false hides only the popup. No outside requests. */
+   christmasPromo: false hides only the popup. christmasEndDate
+   (YYYY-MM-DD) turns all of it off at the start of that local day.
+   A blank end date never expires. No outside requests. */
 (()=>{
-  const XMAS = S.christmas === true;
+  const endRaw = String(S.christmasEndDate == null ? '' : S.christmasEndDate).trim();
+  const endMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(endRaw);
+  let xmasEnded = false;
+  if(endMatch){
+    const end = new Date(+endMatch[1], +endMatch[2] - 1, +endMatch[3]);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    xmasEnded = today.getTime() >= end.getTime();
+  }
+  const XMAS = S.christmas === true && !xmasEnded;
   const PROMO = XMAS && S.christmasPromo !== false;
   const reduceMq = matchMedia('(prefers-reduced-motion: reduce)');
   const PROMO_KEY = 'pastime_xmas_promo';

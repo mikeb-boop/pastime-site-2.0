@@ -93,10 +93,15 @@ window.PASTIME = {
   /* ── CHRISTMAS ────────────────────────────────────────────────────
      true  = string lights, falling snow, and the WashCard gift popup
              the first time someone opens the site during a visit
-     false = all of that stays off. Set this after the holidays.
-     christmasPromo: false hides only the popup and leaves the lights.  */
+     false = all of that stays off.
+     christmasPromo: false hides only the popup and leaves the lights.
+     christmasEndDate = the day they turn themselves off, written
+             'YYYY-MM-DD'. They stop at the start of that day in the
+             visitor's own time zone. '2026-12-27' means Dec 26 is the
+             last day they show. Leave '' for no end date.             */
   christmas: true,
   christmasPromo: true,
+  christmasEndDate: '2026-12-27',
 
   /* ── ADVANCED — the add-ons server ──────────────────────────────── */
   advanced: {
