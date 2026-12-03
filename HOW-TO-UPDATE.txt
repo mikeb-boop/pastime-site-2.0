@@ -18,5 +18,10 @@ To swap a photo
   For the "Family owned" photo, add your picture to assets/ and put
   its name on the storyPhoto line in settings.js.
 
+Card balance checker and live Google reviews
+  These come from the add-ons server on your Linux box. Once it has a
+  public https address, put that address on the addonsUrl line in
+  settings.js. Set it back to '' to switch them off.
+
 Or just ask Claude: "end the membership sale", "switch to summer
 hours", "self service is open again" — and upload the folder it returns.

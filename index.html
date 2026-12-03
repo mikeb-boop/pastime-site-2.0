@@ -25,10 +25,13 @@
      the self-service status, the ticker and the text club all live
      there. You should not need to touch this file.
      The same switches, explained:
-       • backendLive  false = plain website. Store buttons open
-                      pastime.mywashaccount.com; the balance checker,
-                      cart, checkout and live Google reviews stay hidden.
-                      true  = server.js is running and serves /api.
+       • addonsUrl    the address of the add-ons server (runs on the
+                      owner's Linux box). When set, the page asks it
+                      what is switched on and shows the card balance
+                      checker and live Google reviews accordingly. If the
+                      server is unreachable those pieces stay hidden.
+       • backendLive  leave false. true is only for a full store server
+                      on this same domain (cart + card checkout).
        • smsEnabled   false = text club shown as "Coming Soon".
        • saleActive   true  = first-month sale line shown on the menu.
      ═══════════════════════════════════════════════════════════════ -->
@@ -677,8 +680,8 @@ footer .flinks a:hover{color:var(--gold);border-color:var(--gold)}
 /* ── launch build additions ──────────────────────────────────── */
 html{overflow-x:clip}
 body.static-reviews .revHead,body.static-reviews #revGrid{display:none!important}
-body.static .balbar,body.static #cartFab,body.static #cartDrawer,body.static #ckModal,
-body.static #storeTabs,body.static .revHead,body.static #revGrid,body.static .needsBackend{display:none!important}
+body:not(.has-balance) .balbar,body:not(.has-balance) .needsBackend{display:none!important}
+body.static #cartFab,body.static #cartDrawer,body.static #ckModal,body.static #storeTabs{display:none!important}
 body:not(.sms-on) .smsOnly{display:none!important}
 body:not(.sale-on) .saleLine,body:not(.sale-on) .saleOnly{display:none}
 .saleLine{
@@ -738,7 +741,7 @@ body:not(.sale-on) .saleLine,body:not(.sale-on) .saleOnly{display:none}
 }
 </style>
 </head>
-<body class="static sale-on">
+<body class="static static-reviews sale-on">
 
 <div class="bubbles" id="bubbles" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -769,7 +772,7 @@ body:not(.sale-on) .saleLine,body:not(.sale-on) .saleOnly{display:none}
 <!-- ════════ CARD BALANCE — one number checks everything ════════ -->
 <div class="balbar" id="balance">
   <span class="balLbl"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Check any card balance</span>
-  <input id="balNum" inputmode="numeric" placeholder="Gift card, wash book, or tag number" aria-label="Card number">
+  <input id="balNum" placeholder="Gift card, wash book, or tag number" autocomplete="off" maxlength="40" aria-label="Card number">
   <button class="cta gold" id="balBtn">Check Balance</button>
   <span class="balMsg" id="balMsg" aria-live="polite"></span>
 </div>
@@ -1130,11 +1133,12 @@ body:not(.sale-on) .saleLine,body:not(.sale-on) .saleOnly{display:none}
 const S = (typeof window.PASTIME === 'object' && window.PASTIME) || {};
 const ADV = S.advanced || {};
 const CONFIG = {
-  backendLive: ADV.backendLive === true,          // server.js running on this domain?
+  backendLive: ADV.backendLive === true,          // full store server on this same domain?
   apiBase:     ADV.apiBase || '/api',
+  addonsUrl:   String(ADV.addonsUrl || '').trim().replace(/\/+$/, ''),   // add-ons server (balance checker, reviews)
   siteCode:    ADV.siteCode || 'MAIN',
   smsEnabled:  S.textClub === true,
-  smsEndpoint: ADV.smsEndpoint || '/api/sms/signup',
+  smsEndpoint: ADV.smsEndpoint || (ADV.addonsUrl ? String(ADV.addonsUrl).trim().replace(/\/+$/, '') + '/api/sms/signup' : '/api/sms/signup'),
   saleActive:  S.sale !== false,
   storeUrl:    S.storeUrl || 'https://pastime.mywashaccount.com',
 };
@@ -1188,6 +1192,28 @@ const PRICE = WASHES
   }
 })();
 const LIVE = CONFIG.backendLive === true;
+
+/* ── add-ons server ─────────────────────────────────────────────
+   The page asks the add-ons server which features are switched on.
+   Anything it does not offer (or everything, if it is unreachable)
+   stays hidden, so the site never shows a dead control.           */
+const ADDONS = CONFIG.addonsUrl;
+const API_BASE = ADDONS ? ADDONS + '/api' : CONFIG.apiBase;
+let FEAT = {};
+const BAL_KEY = 'pastime_has_balance';
+try { if (ADDONS && localStorage.getItem(BAL_KEY) === '1') document.body.classList.add('has-balance'); } catch (e) {}
+const featuresReady = (async () => {
+  if (LIVE) FEAT = { balance: true, reviews: true, track: true };
+  else if (ADDONS) {
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 5000);
+    try { const r = await fetch(API_BASE + '/health', { signal: ctl.signal }); const j = await r.json(); FEAT = (r.ok && j && j.features) || {}; }
+    catch (e) { FEAT = {}; }
+    clearTimeout(timer);
+  }
+  document.body.classList.toggle('has-balance', FEAT.balance === true);
+  try { localStorage.setItem(BAL_KEY, FEAT.balance === true ? '1' : '0'); } catch (e) {}
+  return FEAT;
+})();
 const SMS_ON = CONFIG.smsEnabled === true && !!CONFIG.smsEndpoint;
 document.body.classList.toggle('static', !LIVE);
 document.body.classList.toggle('sale-on', CONFIG.saleActive === true);
@@ -1285,11 +1311,15 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const track=(event,meta={})=>{
   try{
     if(window.gtag) gtag('event',event,meta);
-    if(!LIVE) return;
+    if(!LIVE && !ADDONS) return;
     const payload=JSON.stringify({event,meta,path:location.pathname,t:Date.now()});
-    navigator.sendBeacon
-      ? navigator.sendBeacon(CONFIG.apiBase+'/track', new Blob([payload],{type:'application/json'}))
-      : fetch(CONFIG.apiBase+'/track',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true});
+    featuresReady.then(f=>{
+      if(!f.track) return;
+      /* text/plain keeps this a simple request, so no extra round trip to the server */
+      navigator.sendBeacon
+        ? navigator.sendBeacon(API_BASE+'/track', new Blob([payload],{type:'text/plain'}))
+        : fetch(API_BASE+'/track',{method:'POST',headers:{'Content-Type':'text/plain'},body:payload,keepalive:true});
+    }).catch(()=>{});
   }catch(e){}
 };
 track('page_view');
@@ -1305,14 +1335,14 @@ const store = (()=>{ let mem={};
    API LAYER — talks to server.js, or serves mock data for preview
    ═══════════════════════════════════════════════════════════════ */
 async function api(path, body){
-  if(!LIVE) throw new Error('This feature needs the store server.');
-  const res = await fetch(CONFIG.apiBase+path, {
+  if(!LIVE && !ADDONS) throw new Error('This feature needs the add-ons server.');
+  const res = await fetch(API_BASE+path, {
     method: body?'POST':'GET',
     headers:{'Content-Type':'application/json'},
     body: body?JSON.stringify(body):undefined,
   });
   const data = await res.json().catch(()=>({}));
-  if(!res.ok) throw new Error(data.error || 'Request failed');
+  if(!res.ok){ const err=new Error(data.error || 'Request failed'); err.status=res.status; throw err; }
   return data;
 }
 
@@ -1321,16 +1351,20 @@ document.getElementById('balBtn').addEventListener('click', async ()=>{
   const msg=document.getElementById('balMsg');
   const num=document.getElementById('balNum').value.replace(/\s/g,'');
   if(num.length<4){msg.textContent='Enter your card or tag number.';msg.className='balMsg err';return;}
-  msg.textContent='Checking gift cards, wash books, and tags…';msg.className='balMsg';
+  msg.textContent='Checking gift cards, wash books, and memberships…';msg.className='balMsg';
   try{
     track('balance_check');
     const {results}=await api('/balance',{number:num});
-    const hit=results.find(r=>r.found);
-    msg.textContent = hit
-      ? `✅ ${hit.type} ${num}: ${hit.balance!=null?('$'+hit.balance.toFixed(2)+' remaining'):(hit.status||'Active')}`
-      : `No gift card, wash book, or tag found for ${num}. Double-check the number or see an attendant.`;
-    msg.className='balMsg '+(hit?'ok':'err');
-  }catch(e){msg.textContent='Balance check is unavailable right now — try again shortly.';msg.className='balMsg err';}
+    const hits=(results||[]).filter(r=>r.found);
+    const say=r=>r.line || `${r.type}: ${r.balance!=null?('$'+Number(r.balance).toFixed(2)+' remaining'):(r.status||'Active')}`;
+    msg.textContent = hits.length
+      ? '✅ '+hits.map(say).join('  •  ')
+      : `No gift card, wash book, or membership found for ${num}. Double-check the number or see an attendant.`;
+    msg.className='balMsg '+(hits.length?'ok':'err');
+  }catch(e){
+    msg.textContent=(e.status===429||e.status===422)&&e.message ? e.message : 'Balance check is unavailable right now — try again shortly.';
+    msg.className='balMsg err';
+  }
 });
 document.getElementById('balNum').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('balBtn').click();});
 
@@ -1414,8 +1448,9 @@ const WASH_PHOTOS = {
 (async function loadReviews(){
   let data;
   const g=id=>document.getElementById(id);
-  if(LIVE){
-    try{ data = await api('/reviews'); }
+  await featuresReady;
+  if(FEAT.reviews){
+    try{ data = await api('/reviews'); if(!data || typeof data.rating!=='number' || typeof data.total!=='number') data = null; }
     catch(e){ data = null; }
   }
   const photos=(data&&data.photos&&data.photos.length)?data.photos:WASH_PHOTOS.photos;
@@ -1426,14 +1461,13 @@ const WASH_PHOTOS = {
     g('revCount').textContent=`${data.total} Google reviews`;
     g('revSub').textContent='Straight from our customers — reviews from Google, four stars and up.';
     g('revFoot').innerHTML=`Reviews from Google · <a href="https://www.google.com/maps/place/?q=place_id:ChIJdQ_pvS60nIARpmSimbnLT8c" target="_blank" rel="noopener">Read all ${data.total} reviews →</a>`;
-  }else{
-    document.body.classList.add('static-reviews');
   }
+  document.body.classList.toggle('static-reviews', !data);
   g('revGrid').innerHTML=((data&&data.reviews)||[]).filter(r=>r.rating>=4).map(r=>`
     <div class="rev">
-      <span class="stars">${'★'.repeat(r.rating)}</span>
-      <p>${r.text}</p>
-      <span class="who">${r.author}${r.when?' · '+r.when:''}</span>
+      <span class="stars">${'★'.repeat(Math.max(1,Math.min(5,Math.round(r.rating))))}</span>
+      <p>${esc(r.text)}</p>
+      <span class="who">${esc(r.author)}${r.when?' · '+esc(r.when):''}</span>
     </div>`).join('');
   // carousel controls + gentle auto-advance
   const track=g('carTrack');

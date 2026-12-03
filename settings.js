@@ -76,13 +76,17 @@ window.PASTIME = {
   /* ── ONLINE STORE — where every buy button goes ─────────────────── */
   storeUrl: 'https://pastime.mywashaccount.com',
 
-  /* ── ADVANCED — leave alone unless server.js is running ───────────
-     backendLive: true switches on the built-in cart, card checkout,
-     balance checker and live Google reviews, all served by server.js. */
+  /* ── ADVANCED — the add-ons server ──────────────────────────────── */
   advanced: {
+    /* Address of the add-ons server running on the Linux box, with no slash at the end,
+       for example 'https://api.pastimeautowash.com'. Leave '' to keep the add-ons off.
+       When set, the page shows the card balance checker and live Google reviews
+       whenever that server says they are ready, and hides them if it can't be reached. */
+    addonsUrl: '',
+
+    /* Leave these alone. backendLive is only for a full store server on this same domain. */
     backendLive: false,
     apiBase: '/api',
     siteCode: 'MAIN',
-    smsEndpoint: '/api/sms/signup',
   },
 };

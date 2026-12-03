@@ -29,10 +29,23 @@ Launched 2026-12-01. The owner asks for changes in plain language; make them her
 `index.html` also carries the same default values in its markup so the page still works if
 `settings.js` fails to load. When a default changes for good, update both.
 
+## The add-ons server (not in this repo)
+- The card balance checker, live Google reviews, text club sign-up and visit counter are served by
+  a separate Node server ("pastime-addons") that the owner runs on his own Linux box. Its source is
+  kept out of this public repo; the owner has it as `pastime-addons.zip`.
+- `advanced.addonsUrl` in `settings.js` is that server's public https address. While it is `''`
+  the add-ons are off and the page makes no outside requests.
+- When it is set, the page calls `<addonsUrl>/api/health` on load and shows only what the server
+  reports as ready: `balance` → the "Check any card balance" bar and footer link; `reviews` → live
+  rating and review cards (otherwise just the photo strip); `track` → visit events.
+  If the server is unreachable everything above stays hidden and the rest of the page is unaffected.
+- The server only answers origins on its allow-list (pastimeautowash.com and www).
+- Never put an API key in this repo. Keys live only in the server's `.env` on the Linux box.
+
 ## Switches that are off on purpose
-- `advanced.backendLive: false` — the built-in cart, card checkout, balance checker and live
-  Google reviews need a Node server (`server.js`, not in this repo) and stay hidden until one runs.
-- `textClub: false` — needs a live Twilio signup endpoint first.
+- `advanced.backendLive: false` — only for a full store server on the same domain (built-in cart
+  and card checkout). Card payments stay on Sonny's hosted store; leave this false.
+- `textClub: false` — the owner's switch. It also needs Twilio set up on the add-ons server.
 
 ## Rules for content
 - Do not add reviews, ratings, review counts or testimonials unless they come from a live source.
