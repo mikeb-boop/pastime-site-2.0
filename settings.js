@@ -85,7 +85,7 @@ window.PASTIME = {
     enabled: true,
     apiUrl: 'https://assistant-chat.pastimeaw.workers.dev',
     name: 'Assistant to the Assistant Regional Manager',
-    mascot: 'assets/chat-mascot.svg',
+    mascot: 'assets/chat-mascot.png',
     supportEmail: 'pastimeaw@gmail.com',
     storeUrl: 'https://buyawash.com',
   },
