@@ -25,6 +25,8 @@ Launched 2026-12-01. The owner asks for changes in plain language; make them her
 - Ticker lines: `ticker`. "Family owned" photo: `storyPhoto`.
 - Text club: `textClub` (false = "Coming Soon", no free-wash wording anywhere on the page).
 - Store link for every buy button: `storeUrl` (hosted Sonny's store, pastime.mywashaccount.com).
+- Christmas lights, snow and the stocking-stuffer promo: `christmas` (`false` hides all of it).
+  `christmasPromo: false` hides only the promo.
 
 `index.html` also carries the same default values in its markup so the page still works if
 `settings.js` fails to load. When a default changes for good, update both.
@@ -35,10 +37,14 @@ Launched 2026-12-01. The owner asks for changes in plain language; make them her
   kept out of this public repo; the owner has it as `pastime-addons.zip`.
 - `advanced.addonsUrl` in `settings.js` is that server's public https address. While it is `''`
   the add-ons are off and the page makes no outside requests.
-- When it is set, the page calls `<addonsUrl>/api/health` on load and shows only what the server
-  reports as ready: `balance` → the "Check any card balance" bar and footer link; `reviews` → live
-  rating and review cards (otherwise just the photo strip); `track` → visit events.
-  If the server is unreachable everything above stays hidden and the rest of the page is unaffected.
+- When it is set, the page calls `<addonsUrl>/api/health` on load from pastimeautowash.com
+  (and www — the server's allowed origins) and shows only what the server reports as ready:
+  `reviews` → live rating and review cards (otherwise just the photo strip); `track` → visit events.
+  Other hosts skip that call. If the server is unreachable those stay hidden and the rest of the page
+  is unaffected.
+- The "Check any card balance" bar is always shown. It links to Sonny's public lookup
+  (`https://pastime.mywashaccount.com/lookup`, new tab) for Memberships, Wash Books and Gift Cards.
+  The page does not call our `/api/balance` or Sonny's lookup backend.
 - The server only answers origins on its allow-list (pastimeautowash.com and www).
 - Never put an API key in this repo. Keys live only in the server's `.env` on the Linux box.
 
