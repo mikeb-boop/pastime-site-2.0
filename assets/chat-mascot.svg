@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cartoon manager giving a thumbs up">
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9B5"/><stop offset="1" stop-color="#F7C193"/></linearGradient>
+    <linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F2B72E"/></linearGradient>
+  </defs>
+  <!-- body / blazer -->
+  <path d="M28 200c2-34 22-52 48-58l24 10 24-10c26 6 46 24 48 58z" fill="#0C2B6B"/>
+  <path d="M100 152l-18-10-10 22 28 36 28-36-10-22z" fill="#fff"/>
+  <path d="M100 156l-9 8 9 36 9-36z" fill="#C8102E"/>
+  <rect x="116" y="170" width="22" height="9" rx="2" fill="#F5A31C" transform="rotate(-8 127 174)"/>
+  <!-- neck -->
+  <rect x="86" y="126" width="28" height="26" rx="10" fill="#F2B98A"/>
+  <!-- ears -->
+  <circle cx="54" cy="96" r="11" fill="#F7C193"/><circle cx="146" cy="96" r="11" fill="#F7C193"/>
+  <!-- face -->
+  <ellipse cx="100" cy="92" rx="46" ry="52" fill="url(#sk)"/>
+  <!-- hair -->
+  <path d="M52 86c-6-42 22-60 54-58 30 2 48 22 42 58-6-14-16-26-34-30-12 10-38 14-62 30z" fill="url(#hr)"/>
+  <path d="M60 52c10-14 30-22 50-18-14 2-26 8-34 18z" fill="#FFF0A8" opacity=".7"/>
+  <!-- eyebrows -->
+  <path d="M72 78q10-8 20-2" stroke="#B8821A" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M108 76q10-6 20 2" stroke="#B8821A" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- eyes -->
+  <ellipse cx="82" cy="92" rx="7" ry="9" fill="#fff"/><ellipse cx="118" cy="92" rx="7" ry="9" fill="#fff"/>
+  <circle cx="84" cy="93" r="4.5" fill="#1d3b8f"/><circle cx="116" cy="93" r="4.5" fill="#1d3b8f"/>
+  <circle cx="85.5" cy="91" r="1.5" fill="#fff"/><circle cx="117.5" cy="91" r="1.5" fill="#fff"/>
+  <!-- cheeks + nose -->
+  <circle cx="68" cy="110" r="7" fill="#FF9E8A" opacity=".45"/><circle cx="132" cy="110" r="7" fill="#FF9E8A" opacity=".45"/>
+  <path d="M97 102q3 8 8 4" stroke="#D9965F" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- smile -->
+  <path d="M76 116q24 28 48 0q-24 8-48 0z" fill="#fff" stroke="#8F3A2A" stroke-width="3" stroke-linejoin="round"/>
+  <!-- thumbs up -->
+  <g transform="translate(120 128) rotate(-12)">
+    <rect x="0" y="22" width="44" height="34" rx="12" fill="#F7C193" stroke="#D9965F" stroke-width="2.5"/>
+    <rect x="10" y="-14" width="15" height="40" rx="7.5" fill="#F7C193" stroke="#D9965F" stroke-width="2.5"/>
+    <path d="M2 34h38M2 44h36" stroke="#D9965F" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="-4" y="46" width="52" height="16" rx="5" fill="#fff" opacity="0"/>
+  </g>
+  <rect x="118" y="178" width="52" height="22" rx="6" fill="#0C2B6B"/>
+</svg>

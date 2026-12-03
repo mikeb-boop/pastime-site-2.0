@@ -55,3 +55,10 @@ Launched 2026-12-01. The owner asks for changes in plain language; make them her
 ## Checking a change before pushing
 Open `index.html` locally (it runs from `file://`) or load it with Playwright at 1440px and 390px;
 confirm no page errors, the four wash cards render, and the hours and self-service card read correctly.
+
+## Chat assistant ("The Assistant to the Assistant Regional Manager")
+- `chat.js` + `chat.css` (loaded by one `<script src="chat.js" defer>` tag in `index.html`), mascot in `assets/chat-mascot.*`.
+- Config: `chat` block in `settings.js` (`enabled: false` hides it; `apiUrl` = the Cloudflare Worker `assistant-chat`).
+- The Worker (Workers AI + knowledge base) is NOT in this repo and holds no secrets here. If the Worker is down the widget
+  falls back to local answers and a prefilled email to pastimeaw@gmail.com; the page is unaffected.
+- When prices, hours or policies change, the Worker's knowledge base must be updated too (the widget's offline answers read `settings.js`).

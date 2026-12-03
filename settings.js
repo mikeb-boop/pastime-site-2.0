@@ -76,6 +76,20 @@ window.PASTIME = {
   /* ── ONLINE STORE — where every buy button goes ─────────────────── */
   storeUrl: 'https://pastime.mywashaccount.com',
 
+  /* ── CHAT ASSISTANT ───────────────────────────────────────────────
+     "The Assistant to the Assistant Regional Manager" chat bubble.
+     enabled: false = the chat bubble disappears from the page.
+     apiUrl   = address of the chat service (a Cloudflare Worker). No secrets live here.
+     mascot   = picture used for the bubble and avatar.                   */
+  chat: {
+    enabled: true,
+    apiUrl: 'https://assistant-chat.pastimeaw.workers.dev',
+    name: 'Assistant to the Assistant Regional Manager',
+    mascot: 'assets/chat-mascot.svg',
+    supportEmail: 'pastimeaw@gmail.com',
+    storeUrl: 'https://buyawash.com',
+  },
+
   /* ── ADVANCED — the add-ons server ──────────────────────────────── */
   advanced: {
     /* Address of the add-ons server running on the Linux box, with no slash at the end,
